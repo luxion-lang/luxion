@@ -1,0 +1,10 @@
+// Aprende a leer números escritos a mano. Tarda menos de un minuto.
+// numeros.csv tiene 5797 números de 8 por 8 cuadros, escritos a mano por mucha gente:
+// 1797 de E. Alpaydin y C. Kaynak, UCI Machine Learning Repository, licencia CC BY 4.0
+// 4000 de MNIST, de Y. LeCun, C. Cortes y C. Burges, licencia CC BY-SA 3.0, reducidos a 8 por 8
+usar ai2train
+
+entrenar "digitos" con "numeros.csv" para adivinar "numero"
+  vueltas 40
+  neuronas 64
+fin

@@ -1,0 +1,53 @@
+usar servidor
+tema oscuro con morado
+
+variable yo = ""
+variable foto = ""
+recordar yo
+
+titulo "Chat"
+
+caja
+  alto 380
+  para cada m en mensajes
+    caja
+      si quien de m es yo => fondo morado
+      texto quien de m + " · " + hora de m
+        negrita
+      fin
+      si texto de m no es "" => texto texto de m
+      si foto de m no es "" => imagen foto de m
+    fin
+  fin
+fin
+
+si yo es ""
+  entrada $nombre "Tu nombre"
+    al enviar cambiar yo a $nombre
+  fin
+  boton "Entrar"
+    cambiar yo a $nombre
+  fin
+fin
+
+entrada $texto "Escribe un mensaje"
+  al enviar enviar()
+fin
+lado a lado
+  boton "Enviar"
+    enviar()
+  fin
+  foto $foto "Foto"
+    al cambiar
+      cambiar foto a $foto
+      enviar()
+    fin
+  fin
+fin
+
+funcion enviar
+  decir_algo con yo, $texto y foto
+  cambiar foto a ""
+  poner "" en $texto
+  sonar "pop"
+fin

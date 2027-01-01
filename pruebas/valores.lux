@@ -1,0 +1,20 @@
+función doble con n
+  responder n * 2
+fin
+x = 6
+s = 2
+x + s = z
+N(x = z)
+N(x + s = z)
+fijar w a 1
+fijar nuevo valor de w a x * (s + 1)
+lista frutas = ["pera", "uva"]
+añadir a frutas el valor "kiwi"
+y = 3
+si y es 3 y no (x es 2 o s es menor que 1) => decir "{y}"
+total = doble con 4
+otro = doble(total)
+para cada fruta en frutas
+  decir fruta + " rica"
+fin
+fondo = 3

@@ -1,0 +1,41 @@
+// Lux, la lucecita que te acompaña. Lo usan todas las animaciones del tutorial.
+
+// de 0 a 1, arrancando y frenando con calma
+compartir suave con t
+  si t es menor que 0 => responder 0
+  si t es mayor que 1 => responder 1
+  responder t * t * (3 - 2 * t)
+fin
+
+compartir lux con x, y, fuerza y t
+  brillo = fuerza * (46 + 5 * seno de (t * 2))
+  dibujar circulo en x, y radio brillo color #ffd16618
+  dibujar circulo en x, y radio brillo * 0.72 color #ffd16630
+  dibujar circulo en x, y radio 19 color #8a7440
+  si fuerza es mayor que 0.2
+    dibujar circulo en x, y radio 19 color #ffd166
+  fin
+  // parpadea cada tres segundos
+  si t % 3 es menor que 0.14
+    dibujar linea desde x - 10, y - 2 hasta x - 4, y - 2 color #0b2530
+    dibujar linea desde x + 4, y - 2 hasta x + 10, y - 2 color #0b2530
+  sino
+    dibujar circulo en x - 7, y - 2 radio 3 color #0b2530
+    dibujar circulo en x + 7, y - 2 radio 3 color #0b2530
+  fin
+fin
+
+// una caja con su nombre abajo y su valor adentro
+compartir cajon con x, y y nombre
+  dibujar caja en x - 46, y - 36 tamaño 92 por 72 color #7fe3e0
+  dibujar caja en x - 41, y - 31 tamaño 82 por 62 color #0b3540
+  dibujar texto nombre en x, y + 56 tamaño 20 color #bfe9e6
+fin
+
+compartir vagon con x, y y valor
+  dibujar linea desde x + 40, y + 14 hasta x + 58, y + 14 grueso 5 color #bfe9e6
+  dibujar caja en x - 40, y - 26 tamaño 80 por 46 color #7fe3e0
+  dibujar texto valor en x, y - 3 tamaño 20 color #0b2530
+  dibujar circulo en x - 22, y + 24 radio 9 color #ff9b71
+  dibujar circulo en x + 22, y + 24 radio 9 color #ff9b71
+fin

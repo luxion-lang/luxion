@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Aprende Luxion</title>
+<meta name="claude:search" content="Tutorial interactivo del lenguaje Luxion: diez lecciones con animaciones hechas en Luxion, un editor que compila en el navegador, metas que se marcan solas y pistas. Se elige historia, niveles o clase tranquila. Empieza con un título y termina con un juego propio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* La página amanece: --n va de 0 (de noche) a 1 (Lux encendida) */
+:root{color-scheme:dark;--n:0;--bg:color-mix(in oklab,#061920,#10505a calc(var(--n)*100%));--hondo:color-mix(in oklab,#031015,#08333c calc(var(--n)*100%));--ink:#fff6e9;--suave:color-mix(in oklab,var(--ink) 76%,var(--bg));--luz:#ffd166;--agua:#7fe3e0;--raya:color-mix(in oklab,var(--ink) 24%,var(--bg))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse 90vw calc(180px + var(--n)*620px) at 50% -40px,color-mix(in oklab,var(--luz) calc(8% + var(--n)*34%),transparent),transparent 100%) no-repeat,var(--bg);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;transition:background 1s}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font:700 clamp(32px,9vw,60px)/1.05 Unbounded,system-ui,sans-serif;text-wrap:balance}
+h2{font:700 clamp(24px,6.4vw,34px)/1.12 Unbounded,system-ui,sans-serif;text-wrap:balance}
+h3{font-size:17px}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+p code{color:var(--luz);font-size:.93em}
+button{font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--suave);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button.si{background:var(--luz);border-color:var(--luz);color:#0b2530}
+button.liga{border-color:transparent;padding:0 4px;text-decoration:underline;text-underline-offset:4px;color:var(--suave)}
+button:hover{border-color:var(--luz)}
+:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+main{max-width:1180px;margin:auto;padding:16px 16px 72px}
+[hidden]{display:none!important}
+/* portada */
+#portada{max-width:700px;margin:auto;display:grid;gap:22px;padding-top:12px}
+.modos{display:grid;gap:10px}
+.modos button{display:grid;gap:3px;text-align:left;padding:15px 18px;border-color:var(--raya);background:var(--hondo)}
+.modos b{font-size:19px}.modos span{font-weight:400;color:var(--suave)}
+/* camino: una luz por lección */
+nav{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+#luces{display:flex;gap:2px;flex:1;margin:0;padding:0;list-style:none}
+#luces li{flex:1;max-width:46px}
+#luces button{width:100%;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+#luces i{font-style:normal;font-size:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--raya);color:var(--suave)}
+#luces .ya i{background:var(--luz);border-color:var(--luz);color:#0b2530;box-shadow:0 0 14px #ffd16666}
+#luces [aria-current] i{outline:2.5px solid var(--ink);outline-offset:2px}
+#luces button:disabled{cursor:default;opacity:1}
+.dos{display:grid;gap:26px}
+.col{display:grid;gap:16px;align-content:start}
+@media(min-width:940px){.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}.col+.col{position:sticky;top:16px;align-self:start}}
+.nivel{color:var(--luz);font-weight:600}
+.escena{border-radius:14px;overflow:hidden;background:var(--hondo)}
+.escena pre{margin:0;padding:14px;max-height:320px;overflow:auto;font-size:14px;line-height:1.6;border-top:1px solid var(--raya)}
+.pie{padding:10px 14px 4px;color:var(--suave);font-size:16px}
+.reto{display:grid;gap:10px;border-top:1.5px solid var(--raya);padding-top:16px}
+#metas{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#metas li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+#metas i{width:24px;height:24px;border-radius:50%;border:2px solid var(--suave);display:grid;place-items:center;font:700 14px/1 system-ui;color:transparent;margin-top:1px}
+#metas .ok i{background:var(--luz);border-color:var(--luz);color:#0b2530;animation:prende .5s}
+#metas .ok span{color:var(--suave)}
+@keyframes prende{0%{transform:scale(.4)}60%{transform:scale(1.35);box-shadow:0 0 0 12px #ffd16633}100%{transform:none}}
+.ed{display:grid;grid-template-columns:auto 1fr;background:var(--hondo);border:1.5px solid var(--raya);border-radius:14px;overflow:hidden}
+.ed:focus-within{border-color:var(--luz)}
+#nums,#src{font-size:16px;line-height:26px;padding:12px 0;margin:0}
+#nums{padding-inline:12px 8px;text-align:right;color:var(--suave);user-select:none;white-space:pre;overflow:hidden}
+#nums b{background:#ff9b71;color:#0b2530;border-radius:4px;padding:0 3px}
+#src{border:0;background:transparent;color:var(--ink);caret-color:var(--luz);resize:none;padding-right:12px;white-space:pre;overflow:auto;outline:0}
+.teclas{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.teclas button{min-width:46px;padding:0 12px;font-family:"JetBrains Mono",monospace;flex:none;border-color:var(--raya)}
+.mal{display:grid;gap:8px;background:var(--hondo);border-radius:14px;padding:14px;border:1.5px solid #ff9b71}
+.mal pre{margin:0;overflow-x:auto;font-size:15px}.mal u{text-decoration:underline wavy #ff9b71;text-underline-offset:5px}
+#corre{border-radius:14px;overflow:hidden;background:var(--hondo);min-height:90px}
+.ayuda{display:grid;gap:10px;background:var(--hondo);border-radius:14px;padding:14px}.ayuda p{white-space:pre-line}
+.ayuda pre{margin:0;overflow:auto;font-size:14px;line-height:1.6}
+#gano{display:grid;gap:12px;background:var(--luz);color:#0b2530;border-radius:14px;padding:18px;animation:sube .45s}
+#gano h3{font:700 20px/1.2 Unbounded,system-ui,sans-serif}#gano button{border-color:#0b2530;color:#0b2530}#gano button.si{background:#0b2530;color:#fff6e9}
+@keyframes sube{from{transform:translateY(16px);opacity:0}}
+#final{max-width:700px;margin:auto;display:grid;gap:20px}
+#final pre{margin:0;background:var(--hondo);border-radius:14px;padding:14px;overflow:auto;font-size:14px;line-height:1.6;max-height:360px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="portada" hidden>
+  <div class="escena" id="cero"></div>
+  <h1>Aprende Luxion</h1>
+  <p>Diez lecciones cortas. Escribes código, la página cambia mientras lo escribes, y en la última haces un juego. No hace falta saber programar.</p>
+  <h3 id="como">¿Cómo quieres aprender?</h3>
+  <div class="modos" role="group" aria-labelledby="como">
+    <button data-m="h"><b>Con una historia</b><span>Ayudas a Lux, una lucecita que se quedó sin luz. Cada lección le devuelve algo.</span></button>
+    <button data-m="n"><b>Por niveles</b><span>Retos con estrellas. Menos ayuda, más puntos.</span></button>
+    <button data-m="t"><b>Con calma</b><span>La explicación, la práctica y nada más.</span></button>
+  </div>
+</section>
+<section id="clase" hidden>
+  <nav aria-label="Lecciones"><ol id="luces"></ol><button id="menu" class="liga">Estilo</button></nav>
+  <div class="dos">
+    <div class="col">
+      <p class="nivel" id="nivel" hidden></p>
+      <h2 id="tit" tabindex="-1"></h2>
+      <p id="voz"></p>
+      <div class="escena"><div id="anima"></div><p class="pie" id="pie"></p><div style="padding:0 14px 8px"><button class="liga" id="como_esta" aria-expanded="false">Ver cómo está hecha</button></div><pre id="fuente" hidden></pre></div>
+      <p id="que"></p>
+    </div>
+    <div class="col">
+      <div class="reto"><h3 id="reto"></h3><ul id="metas"></ul></div>
+      <div class="ed"><pre id="nums" aria-hidden="true"></pre><textarea id="src" aria-label="Tu código" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+      <div class="teclas" id="teclas" role="group" aria-label="Teclas rápidas"></div>
+      <div id="gano" hidden role="status"></div>
+      <div id="mal" aria-live="polite"></div>
+      <div id="corre"></div>
+      <div class="fila"><button id="pista">Dame una pista</button><button id="ya" class="liga">Ya me funciona, seguir</button><button id="otra" class="liga">Empezar de nuevo esta lección</button></div>
+      <div id="ayuda" class="ayuda" hidden></div>
+    </div>
+  </div>
+</section>
+<section id="final" hidden></section>
+<noscript><p>Este tutorial necesita JavaScript.</p></noscript>
+</main>
+<script src="motor.js"></script>
+<script src="lecciones.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,TOTAL=LECCIONES.length;
+let W,e={modo:'',i:0,hechas:{},cod:{},ayuda:{}},R,para,paraA,m={},vez=0,ultimo='',vigila,listo=false;
+const guarda=()=>{try{localStorage.setItem('luxaprende1',JSON.stringify(e))}catch{}};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const compila=(nombre,src,mas=[])=>{
+  const b=new TextEncoder().encode([nombre,0,1,nombre,src,...mas,''].join('\0')),p=W.pide(b.length);new Uint8Array(W.memory.buffer).set(b,p);
+  const q=W.corre(p,b.length),n=new DataView(W.memory.buffer).getUint32(q,true);
+  return JSON.parse(new TextDecoder().decode(new Uint8Array(W.memory.buffer,q+4,n)));
+};
+const monta=(caja,r,op={},css='')=>{
+  const h=document.createElement('div');caja.replaceChildren(h);
+  const s=h.attachShadow({mode:'open'}),st=document.createElement('style'),d=document.createElement('div');st.textContent=ESTILO+css;d.className='lux';s.append(st,d);
+  return[d,luxion(d,bytes(r.datos?MOTOR_DATOS:MOTOR_LUX),bytes(r.programa),{es:!r.idioma,nombre:'aprende',ir(){},...op})];
+};
+// ── las animaciones, que son programas de Luxion ──
+let turnoA=0;
+const anima=(caja,n)=>{
+  paraA?.();paraA=null;const yo=++turnoA,r=compila('a.lux',ANIMACIONES['a'+n],['personaje.lux',ANIMACIONES.personaje]);
+  const va=()=>{const[,p]=monta(caja,r,{},'.lux{padding:0;max-width:none;background:none;min-height:0}.lux-canvas{width:100%!important;margin:0;border-radius:0;background:none;touch-action:auto}');p.then(f=>{if(yo===turnoA)paraA=f;else f()}).catch(()=>{})};
+  if(quieto){const b=document.createElement('button');b.textContent='Ver la animación';b.style.margin='14px';b.onclick=va;caja.replaceChildren(b)}else va()
+};
+const muestra=i=>{for(const s of['portada','clase','final'])$(s).hidden=s!==i;scrollTo(0,0)};
+const luz=()=>document.documentElement.style.setProperty('--n',Object.keys(e.hechas).length/TOTAL);
+const portada=()=>{limpia();muestra('portada');luz();anima($('cero'),0)};
+const limpia=()=>{clearInterval(vigila);para?.();para=null;ultimo='';vez++};
+// ── una lección ──
+const L=()=>LECCIONES[e.i];
+const luces=()=>{
+  $('luces').innerHTML=LECCIONES.map((l,i)=>{const ya=e.hechas[l.id],puede=ya||i===0||e.hechas[LECCIONES[i-1].id];return`<li class="${ya?'ya':''}"><button data-i="${i}" ${puede?'':'disabled'} ${i===e.i?'aria-current="step"':''} aria-label="Lección ${l.id}: ${esc(l.t)}${ya?', hecha':''}"><i>${l.id}</i></button></li>`}).join('')
+};
+const estrellas=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const abre=(i,foco)=>{
+  limpia();e.i=i;const l=L();m={};listo=false;$('corre').replaceChildren();$('mal').innerHTML='';muestra('clase');luz();luces();
+  $('tit').textContent=l.t;$('voz').textContent=e.modo==='t'?'':l[e.modo];$('voz').hidden=e.modo==='t';
+  $('nivel').hidden=e.modo!=='n';$('nivel').textContent=e.modo==='n'?(e.hechas[l.id]?estrellas(e.hechas[l.id])+'  tu mejor marca':'Tres estrellas si lo logras sin pistas'):'';
+  $('que').innerHTML=cod(l.q);$('pie').textContent=l.v;$('reto').innerHTML=cod(l.reto);
+  $('fuente').textContent=ANIMACIONES['a'+l.id];$('fuente').hidden=true;$('como_esta').setAttribute('aria-expanded','false');$('como_esta').textContent='Ver cómo está hecha';
+  $('metas').innerHTML=l.metas.map(x=>`<li><i>✓</i><span>${cod(x[0])}</span></li>`).join('');
+  $('gano').hidden=true;$('ayuda').hidden=true;$('pista').hidden=false;$('ya').hidden=false;$('pista').textContent='Dame una pista';
+  e.ayuda[l.id]??=0;$('src').value=e.cod[l.id]??l.ini;anima($('anima'),l.id);pinta();guarda();
+  vigila=setInterval(revisa,200);if(foco)$('tit').focus({preventScroll:true})
+};
+// las palabras de Luxion dentro de una explicación van como código
+
+const cod=s=>esc(s).replace(/&#(\d+);/g,(x,n)=>n==='34'?'"':x).replace(/(energia = \d+|\{energia\}|\$nuevo|\$ |dedo\(\)|"Lista")/g,'<code>$1</code>').replace(/(^|[.:;] )(titulo|si|para cada|entrada|tema|cada cuadro|fin|añadir)(?= (pone|revisa|repite|es un|viste|corre|dice))/g,'$1<code>$2</code>').replace(/; texto,/,'; <code>texto</code>,').replace(/ con con,/,' con <code>con</code>,').replace(/con responder\./,'con <code>responder</code>.').replace('incremente energia,','incremente <code>energia</code>,').replace('variable energia ','variable <code>energia</code> ').replace(/: (claro, oscuro, papel, neon o dulce)/,': <code>$1</code>');
+const alto=()=>{const n=$('src').value.split('\n').length,h=Math.min(Math.max(n,5),16)*26+26;$('src').style.height=$('nums').style.height=h+'px'};
+const pinta=()=>{
+  const v=$('src').value;alto();
+  try{R=compila('mio.lux',v)}catch(x){$('mal').innerHTML='<div class="mal"><p>El compilador no pudo con este código. Eso es un error de Luxion, no tuyo. Recarga la página para seguir.</p></div>';return}
+  const f=R.errores.length?R.errores:R.pendiente?[{...R.pendiente,col:1,len:0,linea:v.split('\n')[R.pendiente.lin-1]||''}]:[];
+  const hot=new Set(f.map(x=>x.lin));
+  $('nums').innerHTML=v.split('\n').map((_,i)=>hot.has(i+1)?`<b>${i+1}</b>`:i+1).join('\n');
+  if(f.length){
+    const x=f[0],c=[...x.linea],a=x.col-1;m.vioError=true;
+    $('mal').innerHTML=`<div class="mal"><p><b>Línea ${x.lin}.</b> ${esc(x.msg)}</p><pre>${esc(c.slice(0,a).join('').trimStart())}<u>${esc(c.slice(a,a+x.len).join('')||' ')}</u>${esc(c.slice(a+x.len).join(''))}</pre>${x.sug?`<p>Sugerencia:</p><pre>${esc(x.sug)}</pre>`:''}${f.length>1?`<p>Hay ${f.length-1} más. Empieza por este.</p>`:''}</div>`;
+    $('corre').style.opacity=.35;return
+  }
+  $('mal').innerHTML='';$('corre').style.opacity='';
+  if(R.programa===ultimo)return;
+  ultimo=R.programa;para?.();para=null;const yo=++vez;m.q=null;
+  if(!v.trim()){$('corre').innerHTML='<p style="padding:16px;color:var(--suave)">Aquí va a aparecer tu página.</p>';return}
+  const[d,p]=monta($('corre'),R);m.q=d;
+  d.addEventListener('click',x=>{if(x.target.closest?.('button'))m.toco=true});
+  d.addEventListener('pointerdown',x=>{if(x.target.tagName==='CANVAS')m.dedo=true});
+  p.then(f=>{if(yo===vez)para=f;else f()}).catch(()=>{})
+};
+// varias formas de decir lo mismo, a una sola
+const parejo=c=>c.replace(/^(\s*)fijar nuevo valor de (.+?) a /gm,'$1cambiar $2 a ').replace(/^(\s*)fijar (\S+) a /gm,'$1$2 = ').replace(/N\s*\(\s*([^\s=]+) = (.+)\)\s*$/gm,'cambiar $1 a $2').replace(/^(\s*)var /gm,'$1variable ').replace(/agregar (.+) a (\S+)\s*$/gm,'añadir a $2 el valor $1');
+const revisa=()=>{
+  if(listo||!R||R.errores.length||R.pendiente||!m.q||!m.q.isConnected)return;
+  const c=parejo(R.idioma?R.traducido:R.congelado),l=L();let todas=true;
+  l.metas.forEach((x,i)=>{
+    let ok=false;try{ok=!!x[1]({c,q:m.q,m,e:R})}catch{}
+    // lo que ya hizo con las manos se queda hecho, mientras el código siga cumpliendo
+    const li=$('metas').children[i];if(li.classList.contains('ok')!==ok)li.className=ok?'ok':'';todas&&=ok
+  });
+  if(todas)gana()
+};
+const gana=()=>{
+  listo=true;const l=L(),n=3-e.ayuda[l.id],ult=e.i===TOTAL-1;
+  e.hechas[l.id]=Math.max(e.hechas[l.id]||0,n);guarda();luz();luces();
+  $('gano').innerHTML=`<h3>${e.modo==='n'?`<span aria-label="${n} de 3 estrellas">${estrellas(n)}</span>`:e.modo==='h'?'Lux brilla más':'Bien hecho'}</h3><p>${esc(e.modo==='h'?l.gh:l.gt)}</p><div class="fila"><button class="si" id="sig">${ult?'Terminar':'Siguiente: '+esc(LECCIONES[e.i+1].t)}</button><button id="queda">Seguir jugando con esto</button></div>`;
+  $('gano').hidden=false;$('pista').hidden=true;$('ya').hidden=true;$('ayuda').hidden=true;
+  $('sig').onclick=()=>ult?fin():abre(e.i+1,true);$('queda').onclick=()=>{$('gano').hidden=true;$('src').focus()};
+  $('gano').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'})
+};
+const copia=async(b,t)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}};
+const fin=()=>{
+  limpia();luz();muestra('final');const total=Object.values(e.hechas).reduce((a,b)=>a+b,0),juego=e.cod[10]||LECCIONES[9].sol;
+  $('final').innerHTML=`<div class="escena" id="fiesta"></div><h1>${e.modo==='h'?'Lux está encendida':'Ya programas'}</h1><p>${e.modo==='h'?'Empezó sin poder decir ni hola. Ahora habla, recuerda, decide, escucha y juega, porque tú le enseñaste.':e.modo==='n'?`Terminaste los diez niveles con ${total} de 30 estrellas.`:'Terminaste las diez lecciones: páginas, variables, decisiones, listas, funciones y un juego.'}</p><h3>Este es tu juego</h3><pre>${esc(juego)}</pre><p>Guárdalo en un archivo <code>juego.lux</code>. En tu computadora, <code>luxion qr-code juego.lux</code> lo abre en tu teléfono.</p><div class="fila"><button class="si" id="cop">Copiar mi juego</button><button id="volver">Volver a las lecciones</button></div>`;
+  anima($('fiesta'),11);$('cop').onclick=x=>copia(x.target,juego);$('volver').onclick=()=>abre(9,true)
+};
+// ── el editor ──
+let espera;
+const cambio=()=>{e.cod[L().id]=$('src').value;alto();$('nums').textContent=$('src').value.split('\n').map((_,i)=>i+1).join('\n');clearTimeout(espera);espera=setTimeout(()=>{pinta();guarda()},220)};
+const mete=(a,b='')=>{const t=$('src'),i=t.selectionStart,f=t.selectionEnd;t.focus();const s=a+t.value.slice(i,f)+b;if(!document.execCommand?.('insertText',false,s)){t.setRangeText(s,i,f,'end');cambio()}t.selectionStart=t.selectionEnd=i+s.length-b.length};
+$('src').oninput=cambio;$('src').onscroll=()=>{$('nums').scrollTop=$('src').scrollTop};
+$('src').onkeydown=x=>{
+  if(x.key!=='Enter'||x.isComposing||x.ctrlKey||x.metaKey)return;
+  const t=$('src'),l=t.value.slice(0,t.selectionStart).split('\n').pop(),s=l.match(/^\s*/)[0],abre=/^\s*(boton|button|si|if|sino|else|para cada|for each|funcion|function|cada|every|repetir|al )\b/.test(l)&&!/=>\s*\S/.test(l);
+  if(s||abre){x.preventDefault();mete('\n'+s+(abre?'  ':''))}
+};
+$('teclas').innerHTML=[['"','Comillas'],['{ }','Llaves'],['[ ]','Corchetes'],['( )','Paréntesis'],['$','Signo de pesos'],['=','Igual'],['⇥','Sangría'],['fin','fin']].map(([t,a])=>`<button data-t="${t}" aria-label="${a}">${t}</button>`).join('');
+$('teclas').onpointerdown=x=>{if(x.target.closest('button'))x.preventDefault()};
+$('teclas').onclick=x=>{const t=x.target.closest('button')?.dataset.t;if(!t)return;t==='"'?mete('"','"'):t.length===3&&t[1]===' '?mete(t[0],t[2]):t==='⇥'?mete('  '):t==='fin'?mete('fin\n'):mete(t)};
+$('pista').onclick=()=>{
+  const l=L(),y=$('ayuda');if(e.ayuda[l.id]===0||y.hidden&&$('pista').textContent==='Dame una pista'){e.ayuda[l.id]=Math.max(e.ayuda[l.id],1);y.innerHTML=`<p>${esc(l.pista)}</p>`;$('pista').textContent='Enséñame la respuesta'}
+  else{e.ayuda[l.id]=2;y.innerHTML=`<p>Una forma de hacerlo:</p><pre>${esc(l.sol)}</pre><div><button id="usa">Ponerla en el editor</button></div>`;$('pista').hidden=true;$('usa').onclick=()=>{$('src').value=l.sol;y.hidden=true;cambio()}}
+  y.hidden=false;guarda()
+};
+// si el tutorial no reconoce algo que sí sirve, nadie se queda atorado
+$('ya').onclick=()=>{if(!R||R.errores.length||R.pendiente||!$('src').value.trim()){$('ayuda').innerHTML='<p>Todavía hay un error en el código, o está vacío. Arréglalo y sigues.</p>';$('ayuda').hidden=false;return}$('metas').querySelectorAll('li').forEach(x=>x.className='ok');gana()};
+$('otra').onclick=()=>{const l=L();delete e.cod[l.id];e.ayuda[l.id]=0;abre(e.i)};
+$('como_esta').onclick=()=>{const f=$('fuente');f.hidden=!f.hidden;$('como_esta').setAttribute('aria-expanded',!f.hidden);$('como_esta').textContent=f.hidden?'Ver cómo está hecha':'Ocultar el código'};
+$('luces').onclick=x=>{const b=x.target.closest('button');if(b&&!b.disabled)abre(+b.dataset.i,true)};
+$('menu').onclick=portada;
+document.querySelector('.modos').onclick=x=>{const b=x.target.closest('button');if(!b)return;e.modo=b.dataset.m;const i=LECCIONES.findIndex(l=>!e.hechas[l.id]);abre(i<0?TOTAL-1:i,true)};
+try{const g=JSON.parse(localStorage.getItem('luxaprende1'));if(g&&g.hechas&&g.cod&&g.ayuda&&LECCIONES[g.i])e={...e,...g}}catch{}
+WebAssembly.instantiate(bytes(MOTOR),{}).then(r=>{W=r.instance.exports;e.modo?abre(e.i):portada()}).catch(x=>{document.querySelector('main').textContent='Este navegador no pudo abrir el compilador: '+x.message});
+}
+</script></body></html>

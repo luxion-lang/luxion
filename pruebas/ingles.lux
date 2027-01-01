@@ -1,0 +1,5 @@
+variable count = 0
+butto $b "Add"
+on tap $b
+  increment coutn
+  if count is at least 3 => put "Enough" in $b

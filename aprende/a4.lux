@@ -1,0 +1,26 @@
+// Un botón espera a que lo toques, y entonces hace lo que lleva adentro
+usar personaje
+variable t = 0
+variable cuenta = 0
+lienzo $escena 480 por 210
+
+cada cuadro
+  antes = t
+  incrementar t en paso()
+  si antes es menor que 0.7 y t es mayor o igual que 0.7 => incrementar cuenta
+  si t es mayor que 1.8 => cambiar t a 0
+  si cuenta es mayor que 9 => cambiar cuenta a 0
+
+  dedo_y = 175 - 55 * suave(t * 2) + 55 * suave((t - 0.9) * 2)
+  variable hundido = 0
+  si t es mayor que 0.6 y t es menor que 1 => cambiar hundido a 4
+  dibujar caja en 60, 80 + hundido tamaño 160 por 56 color #ff9b71
+  dibujar texto "Sumar" en 140, 109 + hundido tamaño 24 color #0b2530
+  si hundido es mayor que 0
+    dibujar circulo en 140, 110 radio (t - 0.6) * 220 color #fff6e930
+  fin
+  dibujar circulo en 150, dedo_y + 20 radio 15 color #fff6e9
+  dibujar linea desde 150, dedo_y + 20 hasta 165, 250 grueso 28 color #fff6e9
+  crece = 12 * suave(1 - absoluto de (t - 0.9) * 4)
+  dibujar texto cuenta en 350, 105 tamaño 70 + crece color #ffd166
+fin

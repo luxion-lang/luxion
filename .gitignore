@@ -1,0 +1,11 @@
+target/
+*.datos
+ejemplos/**/*.html
+ejemplos/**/*-app*
+ejemplos/**/*-servidor*
+ejemplos/**/*-js/
+subidas/
+*-sitio/
+entrenamientos/
+web/aprende/motor.js
+bin/

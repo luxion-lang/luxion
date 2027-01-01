@@ -1,0 +1,11 @@
+{
+  "Botón": { "prefix": "boton", "body": ["boton \"${1:Tocar}\"", "  $0", "fin"], "description": "Un botón y lo que hace al tocarlo" },
+  "Si": { "prefix": "si", "body": ["si ${1:x es 1}", "  $0", "fin"], "description": "Si pasa algo" },
+  "Para cada": { "prefix": "para", "body": ["para cada ${1:cosa} en ${2:lista}", "  $0", "fin"], "description": "Repite con cada elemento" },
+  "Función": { "prefix": "funcion", "body": ["funcion ${1:nombre} con ${2:dato}", "  responder $0", "fin"], "description": "Una función" },
+  "Compartir": { "prefix": "compartir", "body": ["compartir ${1:nombre} con ${2:dato}", "  responder $0", "fin"], "description": "Función del servidor que la página puede llamar" },
+  "Lado a lado": { "prefix": "lado", "body": ["lado a lado", "  $0", "fin"], "description": "Acomoda en fila" },
+  "Prueba": { "prefix": "probar", "body": ["probar \"${1:qué debe pasar}\"", "  comprobar ${0:2 + 2 es 4}", "fin"], "description": "Una prueba" },
+  "Button": { "prefix": "button", "body": ["button \"${1:Tap}\"", "  $0", "end"], "description": "A button and what it does" },
+  "For each": { "prefix": "for", "body": ["for each ${1:item} in ${2:list}", "  $0", "end"], "description": "Repeats with each item" }
+}

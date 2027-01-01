@@ -1,0 +1,20 @@
+// El contador, versión Luxion 5
+variable cuenta = 0
+titulo "Contador"
+texto "Vas en {cuenta}"
+
+boton "Sumar"
+  fondo azul
+  esquinas redondas
+  al tocar incrementar cuenta
+fin
+
+boton "Quitar 5"
+  al tocar
+    si cuenta es mayor que 4
+      decrementar cuenta en 5
+    sino
+      N(cuenta = 0)
+    fin
+  fin
+fin

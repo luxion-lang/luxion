@@ -1,0 +1,38 @@
+// Un si es un cruce: según la respuesta, el camino es otro
+usar personaje
+variable t = 0
+variable energia = 2
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  si t es mayor que 3.4
+    cambiar t a 0
+    si energia es 2
+      cambiar energia a 9
+    sino
+      cambiar energia a 2
+    fin
+  fin
+  dibujar linea desde 0, 105 hasta 230, 105 grueso 8 color #1d5561
+  dibujar linea desde 230, 105 hasta 330, 50 grueso 8 color #1d5561
+  dibujar linea desde 330, 50 hasta 480, 50 grueso 8 color #1d5561
+  dibujar linea desde 230, 105 hasta 330, 160 grueso 8 color #1d5561
+  dibujar linea desde 330, 160 hasta 480, 160 grueso 8 color #1d5561
+  dibujar texto "¿energia es mayor que 4?" en 150, 40 tamaño 19 color #fff6e9
+  dibujar texto "sí" en 350, 24 tamaño 22 color #ffd166
+  dibujar texto "no" en 350, 190 tamaño 22 color #7fe3e0
+
+  x = t * 150 - 20
+  variable y = 105
+  si x es mayor que 230
+    baja = 55 * suave((x - 230) / 100)
+    si energia es mayor que 4
+      cambiar y a 105 - baja
+    sino
+      cambiar y a 105 + baja
+    fin
+  fin
+  dibujar circulo en x, y radio 24 color #ffd166
+  dibujar texto energia en x, y tamaño 26 color #0b2530
+fin

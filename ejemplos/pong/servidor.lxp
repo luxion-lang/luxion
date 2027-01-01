@@ -1,0 +1,92 @@
+// El servidor manda: mueve la pelota, reparte los lugares y dice cómo va el juego
+ficha Pelota con x, y, radio, vx y vy
+ficha Raqueta con x, y, ancho y alto
+
+pelota = Pelota(160, 240, 9, 150, 190)
+arriba = Raqueta(120, 20, 80, 12)
+abajo = Raqueta(120, 448, 80, 12)
+
+// quién está en cada lugar, y hace cuántos segundos dio señales
+variable jugador_1 = ""
+variable jugador_2 = ""
+variable callado_1 = 0
+variable callado_2 = 0
+
+compartir lista mesa = [160, 240, 120, 120]
+compartir lista puntos = [0, 0]
+compartir lista lugares = ["", ""]
+
+compartir mover con quien y x
+  a = entero de x
+  si a es menor que 0 o a es mayor que 240 => responder
+  // un lugar vacío es de quien llegue primero
+  si quien no es jugador_1 y quien no es jugador_2
+    si jugador_1 es ""
+      cambiar jugador_1 a quien
+    sino si jugador_2 es ""
+      cambiar jugador_2 a quien
+    fin
+    cambiar lugares a [jugador_1, jugador_2]
+  fin
+  si quien es jugador_1
+    cambiar callado_1 a 0
+    cambiar x de abajo a a
+  sino si quien es jugador_2
+    cambiar callado_2 a 0
+    cambiar x de arriba a a
+  fin
+fin
+
+funcion saque con hacia
+  cambiar x de pelota a 160
+  cambiar y de pelota a 240
+  cambiar vx de pelota a azar con -150 y 150
+  cambiar vy de pelota a 190 * hacia
+fin
+
+// si no hay nadie, la raqueta sigue sola a la pelota
+funcion sola con raqueta
+  variable meta = x de pelota - 40
+  si meta es menor que 0 => cambiar meta a 0
+  si meta es mayor que 240 => cambiar meta a 240
+  falta = meta - x de raqueta
+  si absoluto de falta es menor que 4 => responder meta
+  si falta es mayor que 0 => responder x de raqueta + 4
+  responder x de raqueta - 4
+fin
+
+cada 0.033 segundos
+  incrementar callado_1 en 0.033
+  incrementar callado_2 en 0.033
+  si jugador_1 no es "" y callado_1 es mayor que 3
+    cambiar jugador_1 a ""
+    cambiar lugares a [jugador_1, jugador_2]
+  fin
+  si jugador_2 no es "" y callado_2 es mayor que 3
+    cambiar jugador_2 a ""
+    cambiar lugares a [jugador_1, jugador_2]
+  fin
+  si jugador_1 es "" => cambiar x de abajo a sola(abajo)
+  si jugador_2 es "" => cambiar x de arriba a sola(arriba)
+
+  cambiar x de pelota a x de pelota + vx de pelota * 0.033
+  cambiar y de pelota a y de pelota + vy de pelota * 0.033
+  si x de pelota es menor que 9 => cambiar vx de pelota a absoluto de vx de pelota
+  si x de pelota es mayor que 311 => cambiar vx de pelota a 0 - absoluto de vx de pelota
+  si chocan con pelota y abajo y vy de pelota es mayor que 0
+    cambiar vy de pelota a 0 - vy de pelota * 1.05
+    cambiar vx de pelota a (x de pelota - x de abajo - 40) * 6
+  fin
+  si chocan con pelota y arriba y vy de pelota es menor que 0
+    cambiar vy de pelota a 0 - vy de pelota * 1.05
+    cambiar vx de pelota a (x de pelota - x de arriba - 40) * 6
+  fin
+  si y de pelota es menor que 0
+    cambiar puntos a [primero de puntos + 1, último de puntos]
+    saque(1)
+  sino si y de pelota es mayor que 480
+    cambiar puntos a [primero de puntos, último de puntos + 1]
+    saque(-1)
+  fin
+  cambiar mesa a [x de pelota, y de pelota, x de abajo, x de arriba]
+fin

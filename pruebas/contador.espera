@@ -1,0 +1,14 @@
+  2 Crea la variable `cuenta` con el valor `0`. Esta sí puede cambiar.
+  3 Pone un título que dice `"Contador"`.
+  4 Pone un texto que dice `"Vas en {cuenta}"`.
+  6 Pone un botón que dice `"Sumar"`.
+  7   Color de fondo: `azul`.
+  8   Esquinas redondas.
+  9   Cuando alguien toque:
+  9     Le suma a `cuenta`.
+ 12 Pone un botón que dice `"Quitar 5"`.
+ 13   Cuando alguien toque:
+ 14     Si `cuenta es mayor que 4`:
+ 15       Le resta a `cuenta` `5`.
+ 16     Si no:
+ 17       Cambia `cuenta`: ahora vale `0`.

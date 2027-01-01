@@ -1,0 +1,23 @@
+// Una lista es un tren. para cada visita los vagones, uno por uno
+usar personaje
+variable t = 0
+lista tren = ["pan", "café", "miel"]
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  si t es mayor que 5 => cambiar t a 0
+  dibujar linea desde 0, 163 hasta 480, 163 color #1d5561
+  llega = 1 - suave(t)
+  variable i = 0
+  para cada cosa en tren
+    x = 110 + i * 122 + 420 * llega
+    // la luz se detiene un momento en cada uno
+    si t es mayor que 1.3 + i y t es menor que 2.3 + i
+      dibujar circulo en x, 125 radio 58 color #ffd16640
+      lux(x, 48, 0.7, t)
+    fin
+    vagon(x, 130, cosa)
+    incrementar i
+  fin
+fin

@@ -1,0 +1,44 @@
+// Ayudas para textos
+
+compartir recortar con t y cuantas
+  si largo de t es menor o igual que cuantas => responder t
+  responder limpio de parte(t, 1, cuantas - 1) + "…"
+fin
+
+compartir capital con t
+  si t es "" => responder ""
+  responder mayúsculas de primero de t + parte(t, 2, largo de t)
+fin
+
+funcion palabras con t
+  lista buenas
+  para cada p en separar con t y " "
+    si p no es "" => añadir a buenas el valor p
+  fin
+  responder buenas
+fin
+
+compartir iniciales con t
+  variable r = ""
+  para cada p en palabras con t
+    cambiar r a r + mayúsculas de primero de p
+  fin
+  responder r
+fin
+
+compartir contar_palabras con t
+  responder largo de palabras(t)
+fin
+
+probar "recortar"
+  comprobar recortar con "hola" y 10 es "hola"
+  comprobar recortar con "hola mundo" y 6 es "hola…"
+fin
+probar "capital"
+  comprobar capital con "ñandú" es "Ñandú"
+  comprobar capital con "" es ""
+fin
+probar "iniciales y palabras"
+  comprobar iniciales con "ana  maría lópez" es "AML"
+  comprobar contar_palabras con "  uno dos " es 2
+fin

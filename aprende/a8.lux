@@ -1,0 +1,32 @@
+// Una función es una máquina: le das algo y te devuelve otra cosa
+usar personaje
+variable t = 0
+variable n = 4
+lienzo $escena 480 por 210
+
+funcion doble con x
+  responder x * 2
+fin
+
+cada cuadro
+  incrementar t en paso()
+  si t es mayor que 3.4
+    cambiar t a 0
+    cambiar n a azar con 2 y 9
+  fin
+  trabaja = t es mayor que 1 y t es menor que 1.9
+  variable tiembla = 0
+  si trabaja => cambiar tiembla a 3 * seno de (t * 60)
+  si t es menor que 1.1
+    dibujar texto n en 40 + 150 * suave(t), 112 tamaño 44 color #fff6e9
+  fin
+  si t es mayor que 1.8
+    dibujar texto doble(n) en 290 + 130 * suave(t - 1.8), 112 tamaño 44 color #ffd166
+  fin
+  dibujar caja en 165 + tiembla, 55 tamaño 150 por 110 color #7fe3e0
+  dibujar texto "doble" en 240 + tiembla, 110 tamaño 30 color #0b2530
+  dibujar caja en 205 + tiembla, 35 tamaño 20 por 22 color #7fe3e0
+  si trabaja
+    dibujar circulo en 215, 25 - (t - 1) * 25 radio 6 + (t - 1) * 10 color #fff6e950
+  fin
+fin

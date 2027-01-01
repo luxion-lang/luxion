@@ -1,0 +1,68 @@
+{
+ "name": "Luxion",
+ "scopeName": "source.luxion",
+ "patterns": [
+  {
+   "name": "comment.line.double-slash.luxion",
+   "match": "//.*$|^\\s*#\\s.*$"
+  },
+  {
+   "name": "string.quoted.double.luxion",
+   "begin": "\"",
+   "end": "\"|$",
+   "patterns": [
+    {
+     "name": "constant.character.escape.luxion",
+     "match": "\\\\."
+    },
+    {
+     "name": "variable.other.luxion",
+     "match": "\\{[\\p{L}\\p{N}_]+\\}"
+    }
+   ]
+  },
+  {
+   "name": "variable.other.element.luxion",
+   "match": "\\$[\\p{L}\\p{N}_]+"
+  },
+  {
+   "name": "constant.other.color.luxion",
+   "match": "#[0-9a-fA-F]{3,8}\\b"
+  },
+  {
+   "name": "constant.numeric.luxion",
+   "match": "(?<![\\p{L}_])\\d+(\\.\\d+)?(px|rem|em|vh|vw|%)?"
+  },
+  {
+   "match": "(?i)(?<![\\p{L}\\p{N}_$])(compartir|funci[oó]n|ficha|share|function|record)\\s+([\\p{L}\\p{N}_]+)",
+   "captures": {
+    "1": {
+     "name": "keyword.control.luxion"
+    },
+    "2": {
+     "name": "entity.name.function.luxion"
+    }
+   }
+  },
+  {
+   "name": "keyword.control.luxion",
+   "match": "(?i)(?<![\\p{L}\\p{N}_$])(c[oó][nñ]t[ií][nñ][uúü][aá]r|f[ií][nñ][aá]lm[eé][nñ]t[eé]|c[oó][nñ]t[ií][nñ][uúü][eé]|f[uúü][nñ]ct[ií][oó][nñ]|[aá]d[ií]v[ií][nñ][aá]r|[eé][nñ]tr[eé][nñ][aá]r|f[uúü][nñ]c[ií][oó][nñ]|[ií][nñ]t[eé][nñ]t[aá]r|lpm-p[uúü][eé][nñ]t[eé]|r[eé]sp[oó][nñ]d[eé]r|s[eé]g[uúü][nñ]d[oó]s|m[ií][eé][nñ]tr[aá]s|m[ií][nñ][uúü]t[eé]s|m[ií][nñ][uúü]t[oó]s|r[eé]t[oó]r[nñ][aá]r|s[eé]g[uúü][nñ]d[oó]|c[uúü][aá][nñ]d[oó]|c[aá]pt[uúü]r[aá]r|c[oó]mp[aá]rt[ií]r|[eé][nñ]v[ií][aá]r|[eé]scr[ií]b[ií]r|r[eé]c[oó]rd[aá]r|r[eé]m[eé]mb[eé]r|c[aá]mb[ií][aá]r|c[uúü][aá]dr[oó]|f[ií][nñ][aá]lly|lpm-br[ií]dg[eé]|r[eé]p[eé]t[ií]r|r[eé]sp[oó][nñ]d|r[eé]t[uúü]r[nñ]|s[eé]c[oó][nñ]ds|c[aá]mb[ií][oó]|ch[aá][nñ]g[eé]|r[eé]p[eé][aá]t|r[oó][uúü]t[eé]|s[eé]c[oó][nñ]d|t[ií][eé]mp[oó]|tr[aá][ií][nñ]|s[ií][nñ][oó]|s[uúü]bm[ií]t|g[uúü][eé]ss|h[oó][uúü]rs|pr[oó]b[aá]r|r[oó]mp[eé]r|thr[eé][aá]d|typ[ií][nñ]g|br[eé][aá]k|[eé]rr[oó]r|[eé]v[eé]ry|fr[aá]m[eé]|h[oó]r[aá]s|h[oó]v[eé]r|m[ií]sm[oó]|p[aá]s[aá]r|r[uúü]t[aá]|sh[aá]r[eé]|t[eé]cl[aá]|t[ií]m[eé]s|t[oó]c[aá]r|[uúü]s[aá]r|v[eé]c[eé]s|wh[ií]l[eé]|c[aá]d[aá]|[eé][aá]ch|[eé]ls[eé]|h[ií]l[oó]|p[aá]r[aá]|s[aá]m[eé]|t[ií]m[eé]|[uúü]s[eé]|wh[eé][nñ]|[eé][nñ]d|f[ií][nñ]|c[aá]tch|cl[ií]ck|[eé][nñ]|[oó][nñ]|gp[uúü]|t[eé]st|f[oó]r|k[eé]y|p[oó]r|t[aá]p|[aá]l|[aá]t|[ií]f|s[ií]|try)(?![\\p{L}\\p{N}_])"
+  },
+  {
+   "name": "support.constant.color.luxion",
+   "match": "(?i)(?<![\\p{L}\\p{N}_$])(t[uúü]rq[uúü][oó][ií]s[eé]|[nñ][aá]r[aá][nñ]j[aá]|t[uúü]rq[uúü][eé]s[aá]|[aá]m[aá]r[ií]ll[oó]|[oó]r[aá][nñ]g[eé]|c[eé]l[eé]st[eé]|m[oó]r[aá]d[oó]|bl[aá][nñ]c[oó]|d[oó]r[aá]d[oó]|gr[eé][eé][nñ]|[nñ][eé]gr[oó]|skybl[uúü][eé]|p[uúü]rpl[eé]|y[eé]ll[oó]w|[aá]z[uúü]l|bl[uúü][eé]|v[eé]rd[eé]|wh[ií]t[eé]|br[oó]w[nñ]|r[oó]j[oó]|r[oó]s[aá]|p[ií][nñ]k|c[aá]f[eé]|bl[aá]ck|gr[ií]s|gr[aá]y|g[oó]ld|r[eé]d)(?![\\p{L}\\p{N}_])"
+  },
+  {
+   "name": "support.function.luxion",
+   "match": "(?i)(?:^\\s*|=>\\s*)([ií][nñ]cr[eé]m[eé][nñ]t[aá]r|c[oó][nñ]t[eé][nñ][eé]d[oó]r|c[oó][nñ]t[aá][ií][nñ][eé]r|[nñ][eé][uúü]r[oó][nñ][aá]s|p[aá]c[ií][eé][nñ]c[ií][aá]|d[eé]cr[eé]m[eé][nñ]t[aá]r|d[eé]s[aá]p[aá]r[eé]c[eé]r|[ií]zq[uúü][ií][eé]rd[aá]|[eé]sq[uúü][ií][nñ][aá]s|[ií][nñ]cr[eé]m[eé][nñ]t|b[aá]ckgr[oó][uúü][nñ]d|[nñ][aá]v[ií]g[aá]t[eé]|[nñ][eé][uúü]r[oó][nñ]s|p[aá]t[ií][eé][nñ]c[eé]|d[eé]cr[eé]m[eé][nñ]t|s[eé]g[uúü][nñ]d[oó]s|[aá]p[aá]r[eé]c[eé]r|c[eé][nñ]t[eé]r[eé]d|c[eé][nñ]tr[aá]d[oó]|r[eé]d[oó][nñ]d[aá]s|s[eé]g[uúü][nñ]d[oó]|v[aá]r[ií][aá]bl[eé]|[eé][nñ]tr[aá]d[aá]|[nñ][aá]v[eé]g[aá]r|[nñ][eé]gr[ií]t[aá]|r[eé]ll[eé][nñ][oó]|[aá][nñ][aá]d[ií]r|c[oó]mp[aá]rt[ií]r|c[oó]mpr[oó]b[aá]r|[ií]m[aá]g[eé][nñ]|l[ií][eé][nñ]z[oó]|[nñ][uúü][eé]v[oó]|r[eé]sp[aá]ld[aá]r|t[aá]m[aá][nñ][oó]|c[ií]rc[uúü]l[oó]|d[ií]b[uúü]j[aá]r|l[ií][nñ][eé][aá]|[oó]c[uúü]lt[aá]r|v[uúü][eé]lt[aá]s|[aá]gr[eé]g[aá]r|b[uúü]tt[oó][nñ]|c[aá]mb[ií][aá]r|c[oó]r[nñ][eé]rs|d[eé]r[eé]ch[aá]|[eé]sp[eé]r[aá]r|gr[uúü][eé]s[oó]|p[aá]dd[ií][nñ]g|q[uúü][ií]t[aá]r|r[aá]d[ií][uúü]s|r[eé]j[ií]ll[aá]|r[oó][uúü][nñ]ds|s[eé]c[oó][nñ]ds|t[ií]t[uúü]l[oó]|[aá]l[eé]rt[aá]|[aá]rr[ií]b[aá]|c[aá][nñ]v[aá]s|ch[aá][nñ]g[eé]|cr[eé][aá]t[eé]|[ií][nñ]p[uúü]t|m[aá][nñ]d[aá]r|m[aá]rg[eé][nñ]|m[aá]rg[ií][nñ]|r[eé]m[oó]v[eé]|r[oó][uúü][nñ]d|s[eé]c[oó][nñ]d|v[aá]c[ií][aá]r|[aá]b[aá]j[oó]|[aá][nñ]ch[oó]|b[oó]t[oó][nñ]|f[oó][nñ]d[oó]|h[aá]c[ií][aá]|[ií]m[aá]g[eé]|p[oó][nñ][eé]r|r[aá]d[ií][oó]|s[oó][nñ][aá]r|l[ií][nñ][eé]|m[oó]str[aá]r|t[eé]mbl[aá]r|c[ií]rcl[eé]|h[eé][ií]ght|p[uúü]ls[eé]|r[eé]c[oó]rd|sh[aá]d[oó]w|s[oó]mbr[aá]|[aá]l[eé]rt|cl[eé][aá]r|c[oó]l[oó]r|cr[eé][aá]r|d[eé]c[ií]r|d[eé]sd[eé]|f[ií]ch[aá]|f[ií]j[aá]r|g[ií]r[aá]r|h[aá]st[aá]|l[aá]t[ií]r|l[ií]st[aá]|m[oó]v[eé]r|ph[oó]t[oó]|pr[ií][nñ]t|sh[aá]k[eé]|sh[aá]r[eé]|t[eé]xt[oó]|th[eé]m[eé]|t[ií]tl[eé]|[aá]lt[oó]|c[aá]j[aá]|d[oó]w[nñ]|f[aá]d[eé]|f[oó]t[oó]|h[ií]d[eé]|l[aá]d[oó]|l[eé][eé]r|m[oó]v[eé]|[oó][uúü]t|r[eé][aá]d|s[eé][nñ]d|s[ií]d[eé]|s[ií]z[eé]|sp[ií][nñ]|t[eé]m[aá]|w[aá][ií]t|[nñ][eé]w|ch[eé]ck|[eé][nñ]|[ií][nñ]|[oó][nñ]|r[ií]ght|w[ií]dth|b[aá]ck|b[oó]ld|dr[aá]w|fr[oó]m|gp[uúü]|gr[ií]d|l[eé]ft|l[ií]st|pl[aá]y|p[uúü]t|sh[oó]w|t[eé]xt|[aá]dd|b[oó]x|f[ií]x|f[oó]r|p[oó]r|s[aá]y|[uúü]p|v[aá]r|[aá]t|d[eé]|d[ií]|g[oó]|[ií]r|[oó]f|by)(?![\\p{L}\\p{N}_])"
+  },
+  {
+   "name": "keyword.operator.word.luxion",
+   "match": "(?i)(?<![\\p{L}\\p{N}_$])(c[oó][nñ]t[ií][eé][nñ][eé]|c[oó][nñ]t[aá][ií][nñ]s|v[eé]rd[aá]d[eé]r[oó]|[uúü]s[aá][nñ]d[oó]|r[eé]q[uúü][eé]st|gr[eé][aá]t[eé]r|[eé]q[uúü][aá]l|[ií]g[uúü][aá]l|[uúü]s[ií][nñ]g|v[aá]l[uúü][eé]|m[eé][nñ][oó]r|f[aá]ls[eé]|f[aá]ls[oó]|m[aá]y[oó]r|p[eé]d[ií]r|tr[uúü][eé]|v[aá]l[oó]r|q[uúü][eé]|th[aá][nñ]|[aá][nñ]d|c[oó][nñ]|[nñ][oó]t|[eé][nñ]|[ií][nñ]|[nñ][oó]|[oó][nñ]|l[eé]ss|w[ií]th|th[eé]|d[eé]|[eé]l|[eé]s|[ií]s|l[aá]|[oó]f|[oó]r|t[oó]|[oó]|y)(?![\\p{L}\\p{N}_])"
+  },
+  {
+   "match": "([\\p{L}\\p{N}_]+)(?=\\s+(con|with)\\s|\\()",
+   "name": "entity.name.function.luxion"
+  }
+ ]
+}

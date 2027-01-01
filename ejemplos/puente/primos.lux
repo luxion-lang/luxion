@@ -1,0 +1,9 @@
+lpm-puente "rust" calculos
+
+titulo "Primos"
+entrada $n "Un número"
+texto $t "Escribe un número y toca el botón"
+boton "Contar"
+  poner "Hay " + cuantos_primos($n) + " primos hasta " + $n en $t
+fin
+decir sumar con 2 y 3

@@ -1,0 +1,12 @@
+crer boton $b "Sumar"
+x = 6
+x = 7
+si (x > 0) y (x < 9)
+  decir "ok {xx}"
+fin
+cuando click on $b => ocultar $bb
+flarb 22
+si x = 6
+  añadir a x el valor "algo"
+fin
+voton rojito "Hola"

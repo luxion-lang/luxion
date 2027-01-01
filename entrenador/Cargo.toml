@@ -1,0 +1,5 @@
+[package]
+name = "entrenador"
+version = "1.0.0"
+edition = "2021"
+description = "Lo que hay detrás de ai2train: redes chicas para tablas y dibujos. Sin dependencias."

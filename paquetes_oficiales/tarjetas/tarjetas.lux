@@ -1,0 +1,38 @@
+// Piezas de página listas para usar. Se acomodan en lado a lado y en rejilla.
+usar textos
+
+compartir tarjeta con titulo y detalle
+  caja
+    titulo titulo
+    texto detalle
+  fin
+fin
+
+compartir aviso con mensaje
+  caja
+    fondo naranja
+    centrado
+    texto mensaje
+      negrita
+    fin
+  fin
+fin
+
+compartir persona con nombre y detalle
+  caja
+    texto iniciales con nombre
+      fondo morado
+      centrado
+      negrita
+      esquinas 8
+      ancho 56px
+      relleno 12
+    fin
+    texto nombre
+      negrita
+    fin
+    texto recortar con detalle y 60
+      color gris
+    fin
+  fin
+fin

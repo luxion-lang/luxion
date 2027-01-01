@@ -1,0 +1,20 @@
+// Fiesta
+usar personaje
+variable t = 0
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  para cada n en [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    x = (n * 97 + 20 * seno de (t + n)) % 480
+    y = (n * 61 + t * (50 + n * 3)) % 230
+    si n % 3 es 0
+      dibujar caja en x, y tamaño 9 por 9 color #ff9b71
+    sino si n % 3 es 1
+      dibujar caja en x, y tamaño 9 por 9 color #7fe3e0
+    sino
+      dibujar caja en x, y tamaño 9 por 9 color #ffd166
+    fin
+  fin
+  lux(240, 110 - 22 * absoluto de seno de (t * 3), 1.5, t)
+fin

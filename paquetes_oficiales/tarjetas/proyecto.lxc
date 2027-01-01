@@ -1,0 +1,4 @@
+nombre "tarjetas"
+version "1.0.0"
+descripcion "Tarjetas, avisos y personas, listos para poner en una página"
+licencia "MIT"

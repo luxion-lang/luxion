@@ -1,0 +1,25 @@
+[package]
+name = "luxion"
+version = "5.0.0-preview.2"
+license = "Apache-2.0"
+edition = "2021"
+description = "Compilador de Luxion. Sin dependencias."
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# entrenar sí necesita velocidad
+[profile.release.package.entrenador]
+opt-level = 3
+
+# solo para correr servidores fuera del navegador
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+wasmi = { version = "2", default-features = false, features = ["std", "validate", "stable"] }
+entrenador = { path = "entrenador" }

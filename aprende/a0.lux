@@ -1,0 +1,12 @@
+// Lux despierta
+usar personaje
+variable t = 0
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  para cada n en [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    dibujar circulo en (n * 157) % 480, (n * 83) % 200 radio 1 + suave(t - n / 5) * (1.5 + seno de (t + n)) color #bfe9e6
+  fin
+  lux(240, 110 + 6 * seno de t, suave((t - 0.6) / 2), t)
+fin

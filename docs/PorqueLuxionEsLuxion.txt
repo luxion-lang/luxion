@@ -1,0 +1,127 @@
+PORQUE LUXION ES LUXION
+=======================
+
+Las preguntas que me van a hacer, contestadas de una vez.
+
+
+EL NOMBRE
+
+¿Por qué Luxion?
+  Viene de "luz", pero con X: lux. Luego lo hice gringo y quedó Luxion.
+
+
+LA IDEA
+
+¿Por qué es simple?
+  Por tres razones:
+  1. Para que yo pueda programar más fácil.
+  2. Para poder revisar el código cuando uso IA. Si no lo entiendo,
+     no lo puedo revisar.
+  3. Para que mis amigos lo puedan leer y entender, aunque no programen.
+
+¿Cómo sé si algo es simple?
+  Lo leo en voz alta. Si suena a una frase normal, se queda.
+  Si suena a Python, se cambia.
+
+    boton "Sumar"
+      incrementar cuenta
+    fin
+
+¿Por qué es bilingüe?
+  Porque no deberías tener que aprender inglés para hacer un botón.
+  Y si ya sabes inglés, también funciona. Es el mismo lenguaje.
+
+¿Por qué x = 6 es para siempre?
+  Porque un valor no se debe pisar por accidente. Si escribes x = 7 más
+  abajo, Luxion se detiene. Si de verdad lo quieres cambiar, lo dices.
+
+    x = 6
+    x = 7                 error: x ya vale 6
+    cambiar x a 7         así sí, porque lo dijiste
+
+¿Por qué "5" es 5?
+  Porque para una persona es lo mismo.
+
+¿Por qué los bloques cierran con "fin"?
+  Porque se lee. Una llave } no se puede leer en voz alta.
+
+
+LA TEMPERATURA
+
+¿Por qué un lenguaje tiene temperatura?
+  Es la perilla de qué tanto adivina Luxion lo que quisiste escribir.
+  En 0 está sano, a 36 grados: si algo está mal, se para y te lo dice.
+  Si la subes, le da fiebre: empieza a adivinar, y luego a inventar.
+
+    lux.temperature.value = 0
+
+¿Entonces trae una IA adentro?
+  No. Compara palabras parecidas y tira dados. Nada más.
+
+¿Por qué normalmente está en 0?
+  Porque un programa con fiebre es divertido, pero no es para algo serio.
+  Hay cosas que no adivina nunca, como borrar datos.
+
+
+LOS ERRORES
+
+¿Por qué se detiene cuando algo está mal?
+  Porque es mejor parar que hacer como que todo salió bien.
+  Te dice dónde está, trata de entenderte y te sugiere cómo arreglarlo.
+
+¿Por qué los errores son serios?
+  Al principio iban a tener humor negro. Lo quité: le quitaba seriedad.
+
+
+LA HISTORIA
+
+¿Por qué Luxion v2 tenía <<?
+  Me inspiré en HTML, que era lo que sabía muy bien. Pero la interfaz de
+  ChatGPT escondía las etiquetas normales, y las << no.
+  O sea, un pedazo de la sintaxis nació por un error de una página ajena.
+
+¿Por qué primero fue en JavaScript?
+  Era el único que sabía.
+
+¿Por qué no tuvo un AST desde el principio?
+  No lo conocía.
+  (Un AST es el árbol que arma el compilador para entender el programa
+  completo, en vez de ir cambiando palabras una por una.)
+
+¿Por qué ya no es un transpilador?
+  Un transpilador convierte tu código a otro lenguaje y depende de él.
+  Yo quería que Luxion fuera un lenguaje de verdad, con compilador propio.
+
+
+POR DENTRO
+
+¿Por qué Rust?
+  Porque sale un solo archivo que corre sin instalar nada más, pesa poco
+  y es rápido. Con Python, tendrías que tener Python.
+
+¿Por qué compila a WebAssembly?
+  Porque los navegadores ya lo entienden, también los del teléfono.
+
+¿Por qué puede exportar a JavaScript?
+  Para que nadie se quede atrapado. Si un día ya no te gusta Luxion,
+  te llevas tu proyecto.
+
+¿Por qué importa tanto que pese poco?
+  Porque sí se puede. El compilador pesa unos 2 MB, y una página con un
+  contador, unos 12 KB. Primero que pese poco; lo rápido viene después.
+
+¿Por qué hay tres tipos de archivo?
+  .lux   la página
+  .lxp   el servidor
+  .lxc   la configuración
+  Así sabes qué es cada cosa antes de abrirla.
+
+¿Por qué ya no usa los paquetes de npm?
+  Porque ya no servían con el compilador nuevo. Ahora tiene los suyos,
+  en LPM, y son puro Luxion.
+
+
+¿PARA QUIÉN ES?
+
+  Para quien tiene una idea y no quiere pelearse con el lenguaje.
+  Empecé haciéndolo para mí.

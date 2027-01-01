@@ -1,0 +1,56 @@
+Error en prueba: no se compiló.
+
+Línea 1, columna 1
+    crer boton $b "Sumar"
+    ^^^^
+No existe la instrucción "crer".
+Sugerencia: crear boton $b "Sumar"
+
+Línea 3, columna 1
+    x = 7
+    ^
+x ya vale 6 y es para siempre.
+Sugerencia: cambiar x a 7
+
+Línea 5, columna 14
+    decir "ok {xx}"
+               ^^
+xx no existe todavía.
+
+Línea 7, columna 14
+    cuando click on $b => ocultar $bb
+                 ^^
+Esta frase mezcla español e inglés.
+Sugerencia: cuando click en $b => ocultar $bb
+
+Línea 7, columna 31
+    cuando click on $b => ocultar $bb
+                                  ^^^
+No hay ningún elemento llamado $bb.
+
+Línea 8, columna 1
+    flarb 22
+    ^^^^^
+No existe la instrucción "flarb".
+
+Línea 9, columna 6
+    si x = 6
+         ^
+Para comparar se usa es, no =.
+Sugerencia: si x es 6
+
+Línea 10, columna 23
+    añadir a x el valor "algo"
+                        ^^^^^^
+x es un número (6) y "algo" es un texto: no se pueden sumar.
+
+Línea 12, columna 1
+    voton rojito "Hola"
+    ^^^^^
+No existe la instrucción "voton".
+Sugerencia: 
+    boton "Hola"
+      fondo rojo
+    fin
+
+9 errores encontrados.

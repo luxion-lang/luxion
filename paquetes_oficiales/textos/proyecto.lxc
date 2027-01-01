@@ -1,0 +1,4 @@
+nombre "textos"
+version "1.0.0"
+descripcion "Recortar, poner mayúscula inicial, sacar iniciales y contar palabras"
+licencia "MIT"

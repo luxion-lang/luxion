@@ -1,0 +1,24 @@
+// La misma tarjeta, vestida de tres maneras
+usar personaje
+variable t = 0
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  si t es mayor que 6 => cambiar t a 0
+  late = 6 * absoluto de seno de (t * 4)
+  si t es menor que 2
+    dibujar caja en 130, 35 tamaño 220 por 140 color #f1f1ef
+    dibujar texto "Mi página" en 240, 85 tamaño 26 color #1b1c1f
+    dibujar caja en 195, 115 tamaño 90 por 34 color #6b7280
+  sino si t es menor que 4
+    dibujar caja en 126, 31 tamaño 228 por 148 color #ff2d95
+    dibujar caja en 130, 35 tamaño 220 por 140 color #0a0612
+    dibujar texto "Mi página" en 240, 85 tamaño 26 + late color #e9fdff
+    dibujar caja en 195 - late, 115 tamaño 90 + late * 2 por 34 color #ff2d95
+  sino
+    dibujar caja en 130, 35 tamaño 220 por 140 color #ffe3ee
+    dibujar texto "Mi página" en 240, 85 tamaño 26 + late color #4a1431
+    dibujar caja en 195 - late, 115 tamaño 90 + late * 2 por 34 color #d81b72
+  fin
+fin

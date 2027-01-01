@@ -1,0 +1,20 @@
+Error in prueba: not compiled.
+
+Line 2, column 1
+    butto $b "Add"
+    ^^^^^
+There is no instruction "butto".
+Suggestion: button $b "Add"
+
+Line 3, column 1
+    on tap $b
+    ^^^^^^^^^
+The "on tap" block that starts here is never closed. Add end after it.
+
+Line 4, column 13
+    increment coutn
+              ^^^^^
+coutn does not exist yet.
+Suggestion: increment count
+
+3 errors found.

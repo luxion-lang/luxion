@@ -1,0 +1,42 @@
+// Dibuja un número y el modelo lo adivina, en tu teléfono y sin internet
+usar digitos
+tema neon
+
+variable abajo = falso
+variable px = 0
+variable py = 0
+variable cambio = falso
+
+titulo "Dibuja un número"
+lienzo $hoja 280 por 280
+titulo $dice "?"
+texto $cuanto "Hazlo grande, con el dedo"
+boton "Borrar"
+  vaciar $hoja
+  poner "?" en $dice
+  poner "Hazlo grande, con el dedo" en $cuanto
+fin
+
+cada 0.016 segundos
+  d = dedo()
+  si toca de d
+    si abajo es falso
+      cambiar px a x de d
+      cambiar py a y de d
+    fin
+    dibujar linea desde px, py hasta x de d, y de d grueso 40 color blanco
+    cambiar px a x de d
+    cambiar py a y de d
+    cambiar cambio a verdadero
+  fin
+  cambiar abajo a toca de d
+fin
+
+cada 0.3 segundos
+  si cambio
+    cambiar cambio a falso
+    t = trazo con 8
+    poner adivinar_numero(t) en $dice
+    poner "Seguridad: " + seguridad_numero(t) + "%" en $cuanto
+  fin
+fin

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Luxion 5: pruébalo</title>
+<meta name="claude:search" content="Página para probar el lenguaje Luxion 5. Escribes código en español o inglés, el compilador lo convierte en WebAssembly y corre ahí mismo; también dice qué entendió, línea por línea, o señala los errores. Una perilla de temperatura de 36 a 40 grados decide cuánto interpreta lo mal escrito, y el fondo se calienta con ella. También congela y traduce el código. Playground, editor de código.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--t:0;--bg:color-mix(in oklab,#0b3540,#7a1408 calc(var(--t)*100%));--hondo:color-mix(in oklab,#06222a,#430a04 calc(var(--t)*100%));--ink:#fff6e9;--luz:color-mix(in oklab,#7fe3e0,#ffc53d calc(var(--t)*100%));--suave:color-mix(in oklab,var(--ink) 78%,var(--bg))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;transition:background .3s}
+main{max-width:1180px;margin:auto;padding:20px 16px 48px;display:grid;gap:20px}
+h1{font:700 clamp(30px,8vw,46px)/1.05 Unbounded,system-ui,sans-serif;margin:0}
+h2{font-size:16px;margin:0}p{margin:0}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,monospace}
+button,select{font:600 15px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--suave);border-radius:999px;min-height:44px;padding:0 16px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--hondo);border-color:var(--ink)}
+select option{color:#111;background:#fff}
+:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(min-width:900px){.dos{grid-template-columns:1fr 1fr;align-items:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<style>
+.calor{display:grid;gap:10px}.grados{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#g{font:700 clamp(52px,17vw,104px)/.95 Unbounded,system-ui,sans-serif;color:var(--luz);font-variant-numeric:tabular-nums}
+#temp{appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+#temp::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:linear-gradient(90deg,var(--luz) calc(var(--t)*100%),var(--hondo) 0)}
+#temp::-moz-range-track{height:18px;border-radius:9px;background:linear-gradient(90deg,var(--luz) calc(var(--t)*100%),var(--hondo) 0)}
+#temp::-webkit-slider-thumb{appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:var(--luz);border:5px solid var(--hondo)}
+#temp::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--luz);border:5px solid var(--hondo)}
+</style>
+<h1>Luxion 5</h1>
+<section class="calor">
+  <div class="grados"><output id="g" for="temp">36.0°</output><p id="dice"></p></div>
+  <input type="range" id="temp" min="0" max="1" step="0.05" value="0" aria-label="Temperatura">
+  <div class="fila"><code id="val"></code><button id="dado" hidden>Tirar los dados</button></div>
+</section>
+<style>
+.dos{display:grid;gap:20px}.panel{display:grid;gap:12px}
+.ed{display:grid;grid-template-columns:auto 1fr;background:var(--hondo);border-radius:14px;overflow:hidden}
+#nums,#src{font-size:16px;line-height:26px;padding:14px 0;margin:0}
+#nums{padding-inline:12px 8px;text-align:right;color:var(--suave);user-select:none;white-space:pre;overflow:hidden;height:380px}
+#nums b{color:var(--hondo);background:var(--luz);border-radius:4px;padding:0 4px}
+#src{border:0;background:transparent;color:var(--ink);resize:none;height:380px;padding-right:12px;white-space:pre;overflow:auto;outline-offset:-3px;border-radius:0 14px 14px 0}
+#sale{display:grid;gap:14px}
+#sale pre{margin:0;background:var(--hondo);border-radius:14px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.65}
+.err{display:grid;gap:6px;border-top:1.5px solid var(--suave);padding-top:12px}.err pre{white-space:pre}.err u{text-decoration:underline wavy var(--luz);text-underline-offset:4px}
+.arbol{list-style:none;margin:0;padding:0}.arbol li{padding:5px 0;padding-left:calc(34px + var(--d)*18px);position:relative}
+.arbol small{position:absolute;left:0;color:var(--suave);font-size:14px}.arbol code{color:var(--luz);overflow-wrap:anywhere}
+#corre{border-radius:14px;overflow:hidden}
+.nota{display:grid;gap:2px;font-size:15px}.nota code{overflow-wrap:anywhere;white-space:pre-wrap}.nota s{color:var(--suave)}
+</style>
+<div class="dos">
+<section class="panel">
+  <div class="fila"><button id="a1">pagina.lux</button><button id="a2">servidor.lxp</button>
+  <select id="ej" aria-label="Cargar un ejemplo"><option value="">Ejemplos</option><option value="roto">Mal escrito</option><option value="contador">Contador</option><option value="saludo">Página y servidor</option><option value="tareas">App de tareas</option><option value="diseno">Diseño y movimiento</option><option value="chat">Chat en vivo</option><option value="juego">Juego</option><option value="aurora">Fondo en la GPU</option><option value="fijos">Valores fijos</option><option value="ingles">En inglés</option></select></div>
+  <div class="ed"><pre id="nums" aria-hidden="true"></pre><textarea id="src" aria-label="Código" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+  <p style="font-size:14px;color:var(--suave)">Aquí corren la página y su servidor, los dos en tu navegador. Lo que guardas se borra al recargar.</p>
+</section>
+<section class="panel" aria-live="polite">
+  <div class="fila"><button id="v3">Correr</button><button id="v0">Qué entendió</button><button id="v1">Congelado</button><button id="v2">Traducido</button></div>
+  <div id="sale"><p>Cargando el compilador…</p></div>
+</section></div>
+</main>
+<script src="motor.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P='pagina.lux',S='servidor.lxp';
+const srv=`compartir saludar con nombre y edad
+  responder "Hola {nombre}, tienes {edad}"
+fin
+
+funcion secreto
+  responder "esto no sale de aquí"
+fin
+`;
+const EJ={
+roto:[`variable cuenta = 0
+crer titulo "Mi contador"
+testo "Vas en {cuemta}"
+
+voton rojito "Sumar"
+cuando click on $boton => incrementar cuenta
+
+x = 6
+x = 7
+mostar algo bonito
+`,srv],
+contador:[`variable cuenta = 0
+titulo "Contador"
+texto "Vas en {cuenta}"
+
+boton "Sumar"
+  fondo azul
+  esquinas redondas
+  al tocar incrementar cuenta
+fin
+
+boton "Quitar 5"
+  al tocar
+    si cuenta es mayor que 4
+      decrementar cuenta en 5
+    sino
+      cambiar cuenta a 0
+    fin
+  fin
+fin
+`,srv],
+saludo:[`usar servidor
+
+entrada $nombre "Tu nombre"
+entrada $edad "Tu edad"
+boton $enviar "Saludar"
+texto $t "Aquí sale la respuesta"
+
+al tocar $enviar
+  poner saludar con $nombre y $edad en $t
+fin
+`,srv],
+tareas:[`usar servidor
+
+variable pase = ""
+recordar pase
+lista tareas
+
+funcion cargar
+  intentar
+    cambiar tareas a mis_tareas con pase
+  capturar
+    cambiar pase a ""
+  fin
+fin
+
+titulo "Mis tareas"
+
+si pase es ""
+  entrada $nombre "Tu nombre"
+  entrada $clave "Tu clave"
+  boton "Entrar"
+    fondo azul
+    cambiar pase a entrar con $nombre y $clave
+    cargar()
+  fin
+  boton "Crear cuenta"
+    cambiar pase a registrar con $nombre y $clave
+    cargar()
+  fin
+sino
+  entrada $titulo "¿Qué hay que hacer?"
+    al enviar
+      cambiar tareas a nueva con pase y $titulo
+      poner "" en $titulo
+    fin
+  fin
+  boton "Agregar"
+    fondo azul
+    cambiar tareas a nueva con pase y $titulo
+    poner "" en $titulo
+  fin
+  boton "Salir"
+    cambiar pase a ""
+    cambiar tareas a []
+  fin
+fin
+
+si pase no es ""
+  si largo de tareas es 0 => texto "Nada pendiente."
+  para cada t en tareas
+    caja
+      si hecha de t
+        texto "Hecha: " + titulo de t
+          color gris
+        fin
+      sino
+        texto titulo de t
+      fin
+      boton "Cambiar"
+        cambiar tareas a marcar con pase y numero de t
+      fin
+      boton "Borrar"
+        cambiar tareas a borrar con pase y numero de t
+      fin
+    fin
+  fin
+fin
+
+si pase no es "" => cargar()
+`,`// Usuarios y tareas. Las claves se guardan cifradas.
+ficha Usuario con nombre y clave
+ficha Sesion con pase y quien
+ficha Tarea con numero, quien, titulo y hecha
+
+lista usuarios
+lista sesiones
+lista tareas
+variable siguiente = 1
+recordar usuarios
+recordar sesiones
+recordar tareas
+recordar siguiente
+
+funcion dueño con pase
+  para cada s en sesiones
+    si pase de s es pase => responder quien de s
+  fin
+  error "Primero hay que entrar" 401
+fin
+
+compartir registrar con nombre y clave
+  si nombre es "" o largo de clave es menor que 4
+    error "Falta el nombre, o la clave es muy corta"
+  fin
+  para cada u en usuarios
+    si nombre de u es nombre => error "Ese nombre ya está ocupado"
+  fin
+  añadir a usuarios el valor Usuario con nombre y cifrar(clave)
+  responder entrar con nombre y clave
+fin
+
+compartir entrar con nombre y clave
+  para cada u en usuarios
+    si nombre de u es nombre y coincide(clave, clave de u)
+      nuevo = llave()
+      añadir a sesiones el valor Sesion con nuevo y nombre
+      responder nuevo
+    fin
+  fin
+  error "El nombre o la clave no coinciden" 401
+fin
+
+compartir mis_tareas con pase
+  yo = dueño con pase
+  lista mias
+  para cada t en tareas
+    si quien de t es yo => añadir a mias el valor t
+  fin
+  responder mias
+fin
+
+compartir nueva con pase y titulo
+  yo = dueño con pase
+  si titulo es "" => error "Escribe qué hay que hacer"
+  añadir a tareas el valor Tarea con siguiente, yo, titulo y falso
+  incrementar siguiente
+  responder mis_tareas con pase
+fin
+
+compartir marcar con pase y cual
+  yo = dueño con pase
+  para cada t en tareas
+    si numero de t es cual y quien de t es yo
+      cambiar hecha de t a no (hecha de t)
+    fin
+  fin
+  responder mis_tareas con pase
+fin
+
+compartir borrar con pase y cual
+  yo = dueño con pase
+  para cada t en tareas
+    si numero de t es cual y quien de t es yo => quitar de tareas el valor t
+  fin
+  responder mis_tareas con pase
+fin
+`],
+diseno:[`tema dulce
+
+titulo $t "Heladería Polo Sur"
+texto "Toca un sabor"
+
+en rejilla
+  para cada s en ["Fresa", "Limón", "Mango", "Coco"]
+    caja
+      texto s
+        negrita
+      fin
+      boton "Quiero"
+        poner "Marcha un " + minúsculas de s en $pedido
+        latir $pedido
+      fin
+    fin
+  fin
+fin
+
+caja $barra
+  fondo de rosa a naranja
+  sombra
+  centrado
+  texto $pedido "Todavía nada"
+fin
+
+lado a lado
+  boton "Temblar"
+    temblar $barra
+  fin
+  boton "Girar"
+    girar $t
+  fin
+fin
+aparecer $barra en 1 segundo
+`,srv],
+chat:[`usar servidor
+tema oscuro con morado
+
+variable yo = ""
+variable foto = ""
+recordar yo
+
+titulo "Chat"
+
+caja
+  alto 380
+  para cada m en mensajes
+    caja
+      si quien de m es yo => fondo morado
+      texto quien de m + " · " + hora de m
+        negrita
+      fin
+      si texto de m no es "" => texto texto de m
+      si foto de m no es "" => imagen foto de m
+    fin
+  fin
+fin
+
+si yo es ""
+  entrada $nombre "Tu nombre"
+    al enviar cambiar yo a $nombre
+  fin
+  boton "Entrar"
+    cambiar yo a $nombre
+  fin
+fin
+
+entrada $texto "Escribe un mensaje"
+  al enviar enviar()
+fin
+lado a lado
+  boton "Enviar"
+    enviar()
+  fin
+  foto $foto "Foto"
+    al cambiar
+      cambiar foto a $foto
+      enviar()
+    fin
+  fin
+fin
+
+funcion enviar
+  decir_algo con yo, $texto y foto
+  cambiar foto a ""
+  poner "" en $texto
+  sonar "pop"
+fin
+`,`ficha Mensaje con quien, texto, foto y hora
+
+compartir lista mensajes
+recordar mensajes
+
+compartir decir_algo con quien, texto y foto
+  si limpio de quien es "" => error "Primero dinos tu nombre"
+  si limpio de texto es "" y foto es "" => error "Escribe algo"
+  si largo de texto es mayor que 500 => error "Muy largo, resúmelo"
+  añadir a mensajes el valor Mensaje(parte(quien, 1, 30), texto, foto, reloj de ahora())
+  si largo de mensajes es mayor que 200
+    cambiar mensajes a parte con mensajes, 2 y 201
+  fin
+fin
+`],
+fijos:[`x = 6
+s = 2
+x + s = z
+cambiar x a z
+cambiar z a x * 2
+
+nombre = "Lux"
+añadir a nombre el valor "ion"
+decir "{nombre} vale {x}"
+
+lista frutas = ["pera", "uva"]
+añadir a frutas el valor "kiwi"
+para cada fruta en orden de frutas
+  decir mayúsculas de fruta
+fin
+decir "Dado: " + azar con 1 y 6
+`,srv],
+juego:[`// Atrapa las bolitas: usa el dedo o las flechas
+ficha Canasta con x, y, ancho y alto
+ficha Bolita con x, y y radio
+
+tema neon
+variable puntos = 0
+variable vidas = 3
+variable rapidez = 160
+canasta = Canasta(120, 350, 80, 14)
+bolita = Bolita(160, 0, 10)
+
+titulo "Puntos: {puntos}"
+texto "Vidas: {vidas}"
+lienzo $juego 320 por 380
+
+funcion otra
+  cambiar y de bolita a 0
+  cambiar x de bolita a azar con 20 y 300
+fin
+
+cada cuadro
+  d = dedo()
+  si toca de d => cambiar x de canasta a x de d - 40
+  si tecla "izquierda" => cambiar x de canasta a x de canasta - 340 * paso()
+  si tecla "derecha" => cambiar x de canasta a x de canasta + 340 * paso()
+  dibujar caja en x de canasta, y de canasta tamaño 80 por 14 color celeste
+
+  si vidas es 0
+    dibujar texto "Fin" en 160, 180 tamaño 48 color rosa
+  sino
+    cambiar y de bolita a y de bolita + rapidez * paso()
+    dibujar circulo en x de bolita, y de bolita radio 10 color amarillo
+    si chocan con bolita y canasta
+      incrementar puntos
+      incrementar rapidez en 15
+      sonar "moneda"
+      otra()
+    sino si y de bolita es mayor que 390
+      decrementar vidas
+      sonar "error"
+      otra()
+    fin
+  fin
+fin
+
+boton "Otra vez"
+  cambiar puntos a 0
+  cambiar vidas a 3
+  cambiar rapidez a 160
+  otra()
+fin
+`],
+aurora:[`// Cada punto del lienzo lo pinta la GPU, unas 60 veces por segundo
+tema oscuro
+variable zoom = 12
+
+titulo "Aurora"
+lienzo $cielo 640 por 400
+  en gpu
+    a = seno de (x * zoom + tiempo)
+    b = coseno de (y * zoom - tiempo * 0.7)
+    luz = (a + b + 2) / 4
+    rojo = luz * 0.5
+    verde = luz * luz
+    azul = 0.4 + luz * 0.6
+    si y es mayor que 0.85
+      cambiar rojo a 0.02
+      cambiar verde a 0.05
+      cambiar azul a 0.1
+    fin
+  fin
+fin
+lado a lado
+  boton "Más cerca"
+    si zoom es mayor que 3 => decrementar zoom en 3
+  fin
+  boton "Más lejos"
+    incrementar zoom en 3
+  fin
+fin
+`],
+ingles:[`variable count = 0
+title "Counter"
+text $t "Tap the button"
+
+button "Add"
+  background green
+  on tap
+    increment count
+    if count is at least 10
+      put "Get a hobby" in $t
+    end
+  end
+end
+`,srv]};
+const guardado=new Map;let sirve=null,sirveDe='';
+let para=null,ultimo='',vez=0;
+let e={f:{[P]:EJ.roto[0],[S]:srv},a:P,t:0,n:4821,v:3},W;
+const L=[[0,'Sano: si algo está mal, se para y te lo dice.'],[.25,'Décimas: corrige dedazos obvios y te avisa.'],[.55,'Con fiebre: interpreta frases raras y rellena lo que falta.'],[.85,'Delirando: tira los dados entre lo que pudiste querer decir.']];
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const sha=(q,a,b)=>{
+  if(q===2)return JSON.stringify([...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join(''));
+  if(q===0)b=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return texto(W.cifra_web,[q,a,b]);
+};
+const llama=()=>{
+  return JSON.parse(texto(W.corre,[e.a,e.t,e.n,P,e.f[P],S,e.f[S],'']));
+};
+const texto=(f,v)=>{
+  const b=new TextEncoder().encode(v.join('\0')),p=W.pide(b.length);new Uint8Array(W.memory.buffer).set(b,p);
+  const q=f(p,b.length),n=new DataView(W.memory.buffer).getUint32(q,true);
+  return new TextDecoder().decode(new Uint8Array(W.memory.buffer,q+4,n));
+};
+const cod=s=>esc(s).replace(/`([^`]*)`/g,'<code>$1</code>');
+let R;
+const pinta=()=>{
+  document.documentElement.style.setProperty('--t',e.t);
+  $('temp').value=e.t;$('g').textContent=(36+e.t*4).toFixed(1)+'°';
+  $('dice').textContent=L.filter(x=>e.t>=x[0]).pop()[1];
+  $('val').textContent='lux.temperature.value = '+e.t+(e.t>.5?'   semilla '+e.n:'');
+  $('dado').hidden=e.t<=.5;
+  if($('src').value!==e.f[e.a])$('src').value=e.f[e.a];
+  $('a1').setAttribute('aria-pressed',e.a===P);$('a2').setAttribute('aria-pressed',e.a===S);
+  [0,1,2,3].forEach(i=>$('v'+i).setAttribute('aria-pressed',e.v===i));
+  if(!W)return;
+  const hot=new Set;
+  try{R=llama()}catch(x){W=null;$('sale').innerHTML='<p>El compilador tronó con este código. Ese es un bug: cópialo y mándaselo a Claude. Recarga la página para seguir.</p>';return}
+  const en=R.idioma,T=(a,b)=>en?b:a;
+  R.errores.forEach(x=>hot.add(x.lin));R.notas.forEach(x=>hot.add(x.lin));
+  $('nums').innerHTML=e.f[e.a].split('\n').map((_,i)=>hot.has(i+1)?`<b>${i+1}</b>`:i+1).join('\n');$('nums').scrollTop=$('src').scrollTop;
+  let h='';
+  if(R.errores.length)h+=`<h2>${T('No se compiló','Not compiled')}: ${R.errores.length} ${T(R.errores.length>1?'errores':'error',R.errores.length>1?'errors':'error')}</h2>`+R.errores.map((x,i)=>{
+    const c=[...x.linea],a=x.col-1;
+    return `<div class="err"><p>${T('Línea','Line')} ${x.lin}, ${T('columna','column')} ${x.col}. ${esc(x.msg)}</p><pre>${esc(c.slice(0,a).join('').trimStart())}<u>${esc(c.slice(a,a+x.len).join('')||' ')}</u>${esc(c.slice(a+x.len).join(''))}</pre>${x.sug?`<p>${T('Sugerencia','Suggestion')}:</p><pre>${esc(x.sug)}</pre><div><button data-s="${i}">${T('Usar sugerencia','Use suggestion')}</button></div>`:''}</div>`}).join('');
+  if(R.notas.length)h+=`<h2>${T('Lo que interpreté','What I interpreted')}</h2>`+R.notas.map(x=>`<div class="nota"><span>${T('Línea','Line')} ${x.lin}</span>${x.antes?`<s><code>${esc(x.antes)}</code></s>`:''}<code>${x.despues?esc(x.despues):T('(se ignora)','(ignored)')}</code></div>`).join('');
+  if(e.v===0&&!R.errores.length)h+='<ul class="arbol">'+R.explica.map(x=>`<li style="--d:${x[1]}"><small>${x[0]}</small>${cod(x[2])}</li>`).join('')+'</ul>';
+  if((e.v===1||e.v===2)&&!R.errores.length)h+=`<pre>${esc(e.v===1?R.congelado:R.traducido)}</pre><div class="fila"><button id="usa">${T('Pasar al editor','Move to editor')}</button><button id="copia">${T('Copiar','Copy')}</button></div>`;
+  if((e.v===1||e.v===2)&&R.errores.length)h+=`<p>${T('Primero hay que arreglar los errores, o subir la temperatura.','Fix the errors first, or raise the temperature.')}</p>`;
+  if(e.v===3&&!R.errores.length)h=(R.ajeno?`<p>${esc(R.ajeno.archivo)}, ${T('línea','line')} ${R.ajeno.lin}. ${esc(R.ajeno.msg)}</p>`:e.a===S?`<p>${T('El servidor no se ve: corre cuando una página lo usa. Vuelve a pagina.lux.','A server has nothing to show: it runs when a page uses it. Go back to pagina.lux.')}</p>`:R.pendiente?`<p>${T('Línea','Line')} ${R.pendiente.lin}. ${esc(R.pendiente.msg)}</p>`:'<div id="corre"></div>')+h;
+  // si el programa no cambió, sigue corriendo como estaba
+  const clave=R.programa+JSON.stringify(R.servidores),igual=e.v===3&&R.programa&&clave===ultimo&&$('corre');
+  if(igual){const c=$('corre');$('sale').innerHTML=h;$('corre').replaceWith(c);return}
+  para?.();para=null;ultimo='';
+  $('sale').innerHTML=h||`<p>${T('Escribe algo.','Write something.')}</p>`;
+  if(e.v===3&&R.programa&&!R.errores.length&&$('corre')){
+    ultimo=clave;const c=$('corre'),r=c.attachShadow({mode:'open'}),d=document.createElement('div'),s=document.createElement('style'),yo=++vez;
+    s.textContent=ESTILO;d.className='lux';r.append(s,d);
+    const [m1]=Object.entries(R.servidores),casa=()=>{if(sirveDe!==m1[1]){sirve?.then(s=>s.cierra());sirveDe=m1[1];sirve=servidorDePrueba(bytes(MOTOR_DATOS),bytes(m1[1]),guardado,sha,t=>console.log(t))}return sirve},
+      pide=async(q,x)=>(await casa())(q,x),oido=(a,f)=>{let para,ya;casa().then(s=>{if(!ya)para=s.oye(f)});return()=>{ya=1;para?.()}};
+    luxion(d,bytes(R.datos?MOTOR_DATOS:MOTOR_LUX),bytes(R.programa),{es:!en,remoto:!!m1,pide,oido,nombre:'prueba',ir:u=>{const p=document.createElement('p');p.className='lux-aviso';p.textContent=T('Aquí iría a ','This would go to ')+u;d.append(p)}}).then(f=>{if(yo===vez&&ultimo)para=f;else f()});
+  }
+};
+const guarda=()=>{try{localStorage.setItem('lux5b',JSON.stringify(e))}catch{}window.claude?.hot?.snapshot?.(()=>e)};
+const ve=()=>{pinta();guarda()};
+$('temp').oninput=()=>{e.t=+$('temp').value;ve()};
+$('dado').onclick=()=>{e.n=Math.floor(Math.random()*1e4);ve()};
+$('src').oninput=()=>{e.f[e.a]=$('src').value;ve()};
+$('src').onscroll=()=>{$('nums').scrollTop=$('src').scrollTop};
+$('a1').onclick=()=>{e.a=P;ve()};$('a2').onclick=()=>{e.a=S;ve()};
+[0,1,2,3].forEach(i=>$('v'+i).onclick=()=>{e.v=i;ve()});
+$('ej').onchange=()=>{const x=EJ[$('ej').value];if(x){e.f={[P]:x[0],[S]:x[1]};e.a=P;$('ej').value='';ve()}};
+$('sale').onclick=async ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.s){const x=R.errores[b.dataset.s],l=e.f[e.a].split('\n'),i=l[x.lin-1].match(/^\s*/)[0];l[x.lin-1]=x.sug.split('\n').map(s=>i+s).join('\n');e.f[e.a]=l.join('\n');ve()}
+  if(b.id==='usa'){e.f[e.a]=e.v===1?R.congelado:R.traducido;e.t=0;e.v=3;ve()}
+  if(b.id==='copia'){try{await navigator.clipboard.writeText(e.v===1?R.congelado:R.traducido);b.textContent=R.idioma?'Copied':'Copiado'}catch{b.textContent='No se pudo copiar'}}
+};
+const inicia=d=>{
+  let g=d&&d.f?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('lux5b'))}catch{}
+  if(g&&g.f&&typeof g.f[P]==='string'&&typeof g.f[S]==='string')e={...e,...g};
+  pinta();
+  WebAssembly.instantiate(bytes(MOTOR),{}).then(r=>{W=r.instance.exports;pinta()}).catch(x=>{$('sale').textContent='Este navegador no dejó cargar el compilador: '+x.message});
+};
+window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);
+}
+</script></body></html>

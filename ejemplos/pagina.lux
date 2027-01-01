@@ -1,0 +1,11 @@
+usar servidor
+
+titulo "Saludos"
+entrada $nombre "Tu nombre"
+entrada $edad "Tu edad"
+boton $enviar "Saludar"
+texto $t "Aquí sale la respuesta"
+
+al tocar $enviar
+  poner saludar con $nombre y $edad en $t
+fin

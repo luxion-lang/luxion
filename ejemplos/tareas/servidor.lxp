@@ -1,0 +1,82 @@
+// Usuarios y tareas. Las claves se guardan cifradas.
+ficha Usuario con nombre y clave
+ficha Sesion con pase y quien
+ficha Tarea con numero, quien, titulo y hecha
+
+lista usuarios
+lista sesiones
+lista tareas
+variable siguiente = 1
+recordar usuarios
+recordar sesiones
+recordar tareas
+recordar siguiente
+
+funcion dueño con pase
+  para cada s en sesiones
+    si pase de s es pase => responder quien de s
+  fin
+  error "Primero hay que entrar" 401
+fin
+
+compartir registrar con nombre y clave
+  si nombre es "" o largo de clave es menor que 4
+    error "Falta el nombre, o la clave es muy corta"
+  fin
+  para cada u en usuarios
+    si nombre de u es nombre => error "Ese nombre ya está ocupado"
+  fin
+  añadir a usuarios el valor Usuario con nombre y cifrar(clave)
+  responder entrar con nombre y clave
+fin
+
+compartir entrar con nombre y clave
+  para cada u en usuarios
+    si nombre de u es nombre y coincide(clave, clave de u)
+      nuevo = llave()
+      añadir a sesiones el valor Sesion con nuevo y nombre
+      responder nuevo
+    fin
+  fin
+  error "El nombre o la clave no coinciden" 401
+fin
+
+compartir mis_tareas con pase
+  yo = dueño con pase
+  lista mias
+  para cada t en tareas
+    si quien de t es yo => añadir a mias el valor t
+  fin
+  responder mias
+fin
+
+compartir nueva con pase y titulo
+  yo = dueño con pase
+  si titulo es "" => error "Escribe qué hay que hacer"
+  añadir a tareas el valor Tarea con siguiente, yo, titulo y falso
+  incrementar siguiente
+  responder mis_tareas con pase
+fin
+
+compartir marcar con pase y cual
+  yo = dueño con pase
+  para cada t en tareas
+    si numero de t es cual y quien de t es yo
+      cambiar hecha de t a no (hecha de t)
+    fin
+  fin
+  responder mis_tareas con pase
+fin
+
+compartir borrar con pase y cual
+  yo = dueño con pase
+  para cada t en tareas
+    si numero de t es cual y quien de t es yo => quitar de tareas el valor t
+  fin
+  responder mis_tareas con pase
+fin
+
+ruta get "/estado" => responder "vivo"
+ruta post "/eco/:veces"
+  responder titulo de cuerpo + veces 201
+fin

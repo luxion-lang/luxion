@@ -1,0 +1,60 @@
+usar servidor
+tema neon
+
+soy = "j" + azar(1, 999999999)
+variable lado = 0
+variable callado = 0
+variable yo = 120
+variable enviado = 120
+
+titulo "Pong"
+texto $aviso "Mueve el dedo, o usa las flechas."
+
+lienzo $mesa 320 por 480
+
+cada cuadro
+  dedo_ahora = dedo()
+  si toca de dedo_ahora => cambiar yo a x de dedo_ahora - 40
+  si tecla "izquierda" => decrementar yo en 320 * paso()
+  si tecla "derecha" => incrementar yo en 320 * paso()
+  si yo es menor que 0 => cambiar yo a 0
+  si yo es mayor que 240 => cambiar yo a 240
+
+  cambiar lado a 0
+  si último de lugares es soy => cambiar lado a 1
+
+  // cada quien ve su raqueta abajo
+  variable x = elemento 1 de mesa
+  variable y = elemento 2 de mesa
+  variable otro = elemento 4 de mesa
+  si lado es 1
+    cambiar y a 480 - y
+    cambiar otro a elemento 3 de mesa
+  fin
+  dibujar linea desde 0, 240 hasta 320, 240 color morado
+  dibujar texto elemento (1 + lado) de puntos en 40, 270 tamaño 28
+  dibujar texto elemento (2 - lado) de puntos en 40, 212 tamaño 28
+  dibujar caja en yo, 448 tamaño 80 por 12 color rosa
+  dibujar caja en otro, 20 tamaño 80 por 12 color celeste
+  dibujar circulo en x, y radio 9 color blanco
+fin
+
+cada 0.04 segundos
+  incrementar callado en 0.04
+  // aunque no te muevas, una vez por segundo avisa que sigues aquí
+  si yo no es enviado o callado es mayor que 1
+    cambiar enviado a yo
+    cambiar callado a 0
+    mandar mover con soy y yo
+  fin
+fin
+
+cada 1 segundo
+  si soy no es primero de lugares y soy no es último de lugares
+    poner "Ya hay dos jugadores. Estás viendo el partido." en $aviso
+  sino si "" es primero de lugares o "" es último de lugares
+    poner "Juegas contra la computadora hasta que llegue alguien." en $aviso
+  sino
+    poner "Son dos: mueve el dedo, o usa las flechas." en $aviso
+  fin
+fin

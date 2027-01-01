@@ -1,0 +1,14 @@
+ficha Mensaje con quien, texto, foto y hora
+
+compartir lista mensajes
+recordar mensajes
+
+compartir decir_algo con quien, texto y foto
+  si limpio de quien es "" => error "Primero dinos tu nombre"
+  si limpio de texto es "" y foto es "" => error "Escribe algo"
+  si largo de texto es mayor que 500 => error "Muy largo, resúmelo"
+  añadir a mensajes el valor Mensaje(parte(quien, 1, 30), texto, foto, reloj de ahora())
+  si largo de mensajes es mayor que 200
+    cambiar mensajes a parte con mensajes, 2 y 201
+  fin
+fin

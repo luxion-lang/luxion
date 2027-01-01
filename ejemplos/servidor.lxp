@@ -1,0 +1,10 @@
+compartir saludar con nombre y edad
+  si nombre es "admin"
+    error "Buen intento" 403
+  fin
+  responder "Hola {nombre}, tienes {edad}"
+fin
+
+funcion secreto
+  responder "esto no sale de aquí"
+fin

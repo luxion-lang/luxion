@@ -1,0 +1,25 @@
+// Lo que escribes a la izquierda aparece en la página de la derecha
+usar personaje
+variable t = 0
+codigo = "titulo " + "\"Hola\""
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  si t es mayor que 6 => cambiar t a 0
+  dibujar caja en 20, 45 tamaño 210 por 110 color #061c23
+  dibujar caja en 280, 25 tamaño 180 por 150 color #fff6e9
+  dibujar caja en 280, 25 tamaño 180 por 18 color #7fe3e0
+  // una letra a la vez
+  cuantas = entero de (t * 7)
+  variable i = 0
+  para cada letra en separar con codigo y ""
+    incrementar i
+    si i es menor o igual que cuantas => dibujar texto letra en 38 + i * 12, 100 tamaño 20 color #ffd166
+  fin
+  llega = suave((t - 2.2) * 2)
+  si llega es mayor que 0
+    dibujar texto "→" en 255, 100 tamaño 30 color #7fe3e0
+    dibujar texto "Hola" en 370, 130 - 25 * llega tamaño 14 + 28 * llega color #0b2530
+  fin
+fin

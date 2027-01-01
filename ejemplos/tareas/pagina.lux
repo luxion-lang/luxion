@@ -1,0 +1,68 @@
+usar servidor
+
+variable pase = ""
+recordar pase
+lista tareas
+
+funcion cargar
+  intentar
+    cambiar tareas a mis_tareas con pase
+  capturar
+    cambiar pase a ""
+  fin
+fin
+
+titulo "Mis tareas"
+
+si pase es ""
+  entrada $nombre "Tu nombre"
+  entrada $clave "Tu clave"
+  boton "Entrar"
+    fondo azul
+    cambiar pase a entrar con $nombre y $clave
+    cargar()
+  fin
+  boton "Crear cuenta"
+    cambiar pase a registrar con $nombre y $clave
+    cargar()
+  fin
+sino
+  entrada $titulo "¿Qué hay que hacer?"
+    al enviar
+      cambiar tareas a nueva con pase y $titulo
+      poner "" en $titulo
+    fin
+  fin
+  boton "Agregar"
+    fondo azul
+    cambiar tareas a nueva con pase y $titulo
+    poner "" en $titulo
+  fin
+  boton "Salir"
+    cambiar pase a ""
+    cambiar tareas a []
+  fin
+fin
+
+si pase no es ""
+  si largo de tareas es 0 => texto "Nada pendiente."
+  para cada t en tareas
+    caja
+      si hecha de t
+        texto "Hecha: " + titulo de t
+          color gris
+        fin
+      sino
+        texto titulo de t
+      fin
+      boton "Cambiar"
+        cambiar tareas a marcar con pase y numero de t
+      fin
+      boton "Borrar"
+        cambiar tareas a borrar con pase y numero de t
+      fin
+    fin
+  fin
+fin
+
+si pase no es "" => cargar()

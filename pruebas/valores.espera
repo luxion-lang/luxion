@@ -1,0 +1,19 @@
+  1 Define `doble`, que recibe `n`:
+  2   Responde `n * 2`.
+  4 Crea `x` con el valor `6`. Queda fijo.
+  5 Crea `s` con el valor `2`. Queda fijo.
+  6 Calcula `x + s` y guarda el resultado en `z`. Queda fijo.
+  7 Cambia `x`: ahora vale `z`.
+  8 Cambia `z`: ahora vale `x + s`.
+  9 Crea `w` con el valor `1`. Queda fijo.
+ 10 Cambia `w`: ahora vale `x * (s + 1)`.
+ 11 Crea la lista `frutas` con `["pera", "uva"]`.
+ 12 Le agrega `"kiwi"` a `frutas`.
+ 13 Crea `y` con el valor `3`. Queda fijo.
+ 14 Si `y es 3 y no (x es 2 o s es menor que 1)`:
+ 14   Dice `"{y}"`.
+ 15 Crea `total` con el valor `doble con 4`. Queda fijo.
+ 16 Crea `otro` con el valor `doble con total`. Queda fijo.
+ 17 Con cada `fruta` de `frutas`:
+ 18   Dice `fruta + " rica"`.
+ 20 Crea `fondo` con el valor `3`. Queda fijo.

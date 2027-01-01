@@ -1,0 +1,51 @@
+// Atrapa las bolitas: usa el dedo o las flechas
+ficha Canasta con x, y, ancho y alto
+ficha Bolita con x, y y radio
+
+tema neon
+variable puntos = 0
+variable vidas = 3
+variable rapidez = 160
+canasta = Canasta(120, 350, 80, 14)
+bolita = Bolita(160, 0, 10)
+
+titulo "Puntos: {puntos}"
+texto "Vidas: {vidas}"
+lienzo $juego 320 por 380
+
+funcion otra
+  cambiar y de bolita a 0
+  cambiar x de bolita a azar con 20 y 300
+fin
+
+cada cuadro
+  d = dedo()
+  si toca de d => cambiar x de canasta a x de d - 40
+  si tecla "izquierda" => cambiar x de canasta a x de canasta - 340 * paso()
+  si tecla "derecha" => cambiar x de canasta a x de canasta + 340 * paso()
+  dibujar caja en x de canasta, y de canasta tamaño 80 por 14 color celeste
+
+  si vidas es 0
+    dibujar texto "Fin" en 160, 180 tamaño 48 color rosa
+  sino
+    cambiar y de bolita a y de bolita + rapidez * paso()
+    dibujar circulo en x de bolita, y de bolita radio 10 color amarillo
+    si chocan con bolita y canasta
+      incrementar puntos
+      incrementar rapidez en 15
+      sonar "moneda"
+      otra()
+    sino si y de bolita es mayor que 390
+      decrementar vidas
+      sonar "error"
+      otra()
+    fin
+  fin
+fin
+
+boton "Otra vez"
+  cambiar puntos a 0
+  cambiar vidas a 3
+  cambiar rapidez a 160
+  otra()
+fin

@@ -1,0 +1,77 @@
+{
+  "name": "luxion",
+  "displayName": "Luxion",
+  "description": "Colores, errores y sugerencias para Luxion, mientras escribes.",
+  "version": "5.2.0",
+  "publisher": "luxion",
+  "private": true,
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "luxion",
+        "aliases": [
+          "Luxion"
+        ],
+        "extensions": [
+          ".lux",
+          ".lxp",
+          ".lxc"
+        ],
+        "configuration": "./idioma.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "luxion",
+        "scopeName": "source.luxion",
+        "path": "./syntaxes/luxion.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "luxion",
+        "path": "./fragmentos.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "luxion.vivo",
+        "title": "Luxion: correr en vivo",
+        "icon": "$(play)"
+      },
+      {
+        "command": "luxion.probar",
+        "title": "Luxion: correr las pruebas"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "luxion.vivo",
+          "when": "resourceExtname == .lux || resourceExtname == .lxp",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Luxion",
+      "properties": {
+        "luxion.ruta": {
+          "type": "string",
+          "default": "luxion",
+          "scope": "machine",
+          "description": "Dónde está el ejecutable de Luxion. Solo hace falta para correr; los errores funcionan sin él."
+        }
+      }
+    }
+  },
+  "license": "Apache-2.0"
+}

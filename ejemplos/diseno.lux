@@ -1,0 +1,27 @@
+// Cambia el tema: claro, oscuro, papel, neon o dulce
+tema papel
+
+titulo $t "Panadería La Miga"
+texto "Pan de hoy, hasta que se acabe."
+
+en rejilla
+  para cada pan en ["Bolillo", "Concha", "Oreja"]
+    caja
+      texto pan
+        negrita
+      fin
+      boton "Pedir"
+        poner "Va saliendo: " + minúsculas de pan en $aviso
+        latir $barra
+      fin
+    fin
+  fin
+fin
+
+caja $barra
+  fondo de cafe a naranja
+  sombra
+  centrado
+  texto $aviso "Todavía no pides nada"
+fin
+aparecer $barra en 1 segundo

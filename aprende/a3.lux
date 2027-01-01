@@ -1,0 +1,31 @@
+// Pisar un valor sin decirlo no se puede; con cambiar, sí
+usar personaje
+variable t = 0
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  si t es mayor que 7 => cambiar t a 0
+  variable tiembla = 0
+  variable dentro = 5
+  variable x = 430
+
+  si t es menor que 3.4
+    // llega sin permiso, choca y rebota
+    dibujar texto "energia = 8" en 240, 24 tamaño 22 color #ff9b71
+    cambiar x a 430 - 125 * suave(t - 0.4)
+    si t es mayor que 1.4
+      cambiar x a 305 + 125 * suave((t - 1.4) * 2)
+      si t es menor que 2 => cambiar tiembla a 5 * seno de (t * 50)
+    fin
+  sino
+    // ahora sí lo pide
+    dibujar texto "cambiar energia a 8" en 240, 24 tamaño 22 color #ffd166
+    cambiar x a 430 - 190 * suave(t - 4)
+    si t es mayor que 4.6 => cambiar dentro a ""
+  fin
+
+  cajon(240 + tiembla, 110, "energia")
+  dibujar texto dentro en 240 + tiembla, 110 tamaño 40 color #fff6e9
+  dibujar texto 8 en x, 110 tamaño 40 color #ffd166
+fin

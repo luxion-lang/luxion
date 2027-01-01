@@ -1,0 +1,30 @@
+// añadir engancha un vagón nuevo al final. Esta lista crece de verdad
+usar personaje
+variable t = 0
+lista tren = ["pan"]
+pendientes = ["café", "miel"]
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  dibujar linea desde 0, 163 hasta 480, 163 color #1d5561
+  van = largo de tren
+  variable i = 0
+  para cada cosa en tren
+    vagon(110 + i * 122, 130, cosa)
+    incrementar i
+  fin
+  si van es menor que 3
+    nuevo = elemento van de pendientes
+    dibujar texto "añadir a tren el valor " + nuevo en 240, 40 tamaño 21 color #ffd166
+    meta = 110 + van * 122
+    vagon(meta + 440 * (1 - suave(t - 0.6)), 130, nuevo)
+    si t es mayor que 1.7
+      añadir a tren el valor nuevo
+      cambiar t a 0
+    fin
+  sino si t es mayor que 1.8
+    cambiar tren a ["pan"]
+    cambiar t a 0
+  fin
+fin

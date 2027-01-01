@@ -1,0 +1,24 @@
+// Una cuenta larga en un hilo, sin que la página se congele
+variable toques = 0
+variable tope = 32
+
+funcion fib con n
+  si n es menor que 2 => responder n
+  responder fib(n - 1) + fib(n - 2)
+fin
+
+titulo "Toques: {toques}"
+texto $dice "Empieza la cuenta, y mientras sigue tocando"
+boton "Tocar" => incrementar toques
+
+boton "Empezar la cuenta"
+  poner "Pensando…" en $dice
+  hilo cuenta
+    responder fib(tope)
+  fin
+  total = esperar cuenta
+  poner "Salió {total}" en $dice
+  latir $dice
+  esperar 2 segundos
+  poner "¿Otra vez?" en $dice
+fin

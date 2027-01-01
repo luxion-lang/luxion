@@ -1,0 +1,24 @@
+// Lo que vas a construir. Aquí juega solo
+usar personaje
+variable t = 0
+variable lugar = 240
+variable altura = 0
+variable canasta = 200
+variable puntos = 0
+lienzo $escena 480 por 210
+
+cada cuadro
+  incrementar t en paso()
+  incrementar altura en 130 * paso()
+  // la canasta persigue a Lux
+  incrementar canasta en (lugar - 45 - canasta) * 4 * paso()
+  si altura es mayor que 180
+    incrementar puntos
+    cambiar altura a -20
+    cambiar lugar a azar con 60 y 420
+  fin
+  si puntos es mayor que 99 => cambiar puntos a 0
+  dibujar texto puntos en 440, 30 tamaño 34 color #fff6e9
+  lux(lugar, altura, 0.8, t)
+  dibujar caja en canasta, 186 tamaño 90 por 14 color #7fe3e0
+fin

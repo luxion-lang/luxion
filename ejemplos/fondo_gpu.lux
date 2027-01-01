@@ -1,0 +1,28 @@
+// Cada punto del lienzo lo pinta la GPU, unas 60 veces por segundo
+tema oscuro
+variable zoom = 12
+
+titulo "Aurora"
+lienzo $cielo 640 por 400
+  en gpu
+    a = seno de (x * zoom + tiempo)
+    b = coseno de (y * zoom - tiempo * 0.7)
+    luz = (a + b + 2) / 4
+    rojo = luz * 0.5
+    verde = luz * luz
+    azul = 0.4 + luz * 0.6
+    si y es mayor que 0.85
+      cambiar rojo a 0.02
+      cambiar verde a 0.05
+      cambiar azul a 0.1
+    fin
+  fin
+fin
+lado a lado
+  boton "Más cerca"
+    si zoom es mayor que 3 => decrementar zoom en 3
+  fin
+  boton "Más lejos"
+    incrementar zoom en 3
+  fin
+fin

@@ -1,0 +1,25 @@
+Luxion, lenguaje de programación
+Copyright TecStudio
+
+Lo que hagas con Luxion es tuyo
+--------------------------------
+Los programas que compiles, exportes o entrenes con Luxion son tuyos, sin
+condiciones. Llevan adentro un poco de Luxion (el motor, el puente y el estilo):
+puedes usar, cambiar, vender y repartir esa parte dentro de tu programa sin
+incluir la licencia ni dar crédito.
+
+What you make with Luxion is yours: the parts of Luxion embedded in the programs
+you compile, export or train may be used, changed, sold and shared as part of
+them, with no need to include the license or give credit.
+
+Nombres parecidos
+-----------------
+Luxion es un proyecto libre y gratuito. No tiene relación con KeyShot (antes
+Luxion), Luxeon ni otras empresas con nombre parecido.
+
+De otras personas
+-----------------
+- wasmi, el intérprete que corre los servidores: licencia MIT o Apache 2.0.
+- ejemplos/numeros/numeros.csv: 1797 números de E. Alpaydin y C. Kaynak (UCI,
+  CC BY 4.0) y 4000 de MNIST, de Y. LeCun, C. Cortes y C. Burges, reducidos a
+  8 por 8 (CC BY-SA 3.0). Ese archivo conserva sus propias licencias.
